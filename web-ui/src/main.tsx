@@ -3309,9 +3309,8 @@ function App() {
                     showToast(`AEXH ${j.build || ''}`);
                   } catch { showToast('無回應'); }
                 }}>檢查版本</button>
-                <p className="muted small">支持為自願，用於 AEXH 的開發與維護；與原作者 Aeri、Encore 無隸屬關係，也不是付給原作者。收款通道尚未開通，開通後會在這裡標明收款對象。</p>
-                <button className="pill-btn" onClick={() =>
-                  showToast('支持渠道尚未開通')}>☕ 支持一杯咖啡</button>
+                <p className="muted small">支持為自願，用於 AEXH 的開發與維護；與原作者 Aeri、Encore 無隸屬關係，也不是付給原作者。收款對象：AEXH（Ko-fi：aexhmusic）。</p>
+                <a className="pill-btn" href="https://ko-fi.com/aexhmusic" target="_blank" rel="noreferrer" style={{ display: 'inline-block', textDecoration: 'none' }}>☕ 支持一杯咖啡（Ko-fi）</a>
               </>;
               default: return null;
             } })();
