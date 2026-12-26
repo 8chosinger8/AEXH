@@ -4,9 +4,9 @@
 
 [![Support](https://img.shields.io/badge/Support-Ko--fi-orange)](https://ko-fi.com/aexhmusic)
 
-**Try it online (temporary URL): https://u6h49v-ip-122-254-47-8.tunnelmole.net**
+**Try it online: https://aexh.netlify.app/**
 
-> This is a temporary tunnel URL. It will change and may stop working. A stable URL will be posted here once available. For reliable use, self-host it on your own computer (see below) — vocal separation then runs on your own CPU / GPU and does not consume the author's computer.
+> This is the stable URL. For reliable use, you can also self-host it on your own computer (see below) — vocal separation then runs on your own CPU / GPU and does not consume the author's computer.
 
 AEXH is a music player that runs in phone, tablet and desktop browsers, with word-by-word lyrics and Sing (vocal adjustment): accompaniment is prepared automatically while playing, and the vocal level can be adjusted with a slider or − / + buttons (5% steps) without interrupting or restarting playback. iPhone / iPad use a server-side premixed single track; Android / desktop use real-time dual-track mixing.
 

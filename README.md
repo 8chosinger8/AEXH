@@ -4,9 +4,9 @@
 
 [![支持 Support](https://img.shields.io/badge/%E6%94%AF%E6%8C%81_Support-Ko--fi-orange)](https://ko-fi.com/aexhmusic)
 
-**線上試用（暫時網址）：https://u6h49v-ip-122-254-47-8.tunnelmole.net**
+**線上試用：https://aexh.netlify.app/**
 
-> 這是暫時的 tunnel 網址，之後會變、可能失效。固定網址確定後會更新在這裡。想穩定使用，請照下方「自己架設」跑在自己的電腦上——伴奏分離用你自己的 CPU / GPU，不消耗作者的電腦。
+> 這是固定網址。想穩定使用，也可以照下方「自己架設」跑在自己的電腦上——伴奏分離用你自己的 CPU / GPU，不消耗作者的電腦。
 
 ## 截圖
 
