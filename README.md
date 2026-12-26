@@ -14,6 +14,14 @@
 | --- | --- | --- |
 | ![手機版面](docs/screenshots/phone.svg) | ![平板版面](docs/screenshots/tablet.svg) | ![電腦版面](docs/screenshots/desktop.svg) |
 
+| 逐字歌詞（拼音） | 伴唱 Sing 卡（人聲 − / +，5% 一格） |
+| --- | --- |
+| ![逐字歌詞](docs/screenshots/lyrics.svg) | ![伴唱 Sing 卡](docs/screenshots/sing.svg) |
+
+| 設定 | 主題 | 一起聽 |
+| --- | --- | --- |
+| ![設定](docs/screenshots/settings.svg) | ![主題](docs/screenshots/themes.svg) | ![一起聽](docs/screenshots/together.svg) |
+
 ## 語言（全球通用，23 種）
 
 介面支援 23 種語言，預設跟隨系統 / 瀏覽器語言，也可在設定裡切換：English、Español、Deutsch、日本語、Français、Português (Brasil)、Português (Portugal)、Русский、Italiano、Nederlands、Polski、Română、Українська、Türkçe、العربية、עברית、हिन्दी、Bahasa Indonesia、Tiếng Việt、ไทย、한국어、简体中文、繁體中文。

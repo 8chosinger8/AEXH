@@ -16,6 +16,14 @@ AEXH is a music player that runs in phone, tablet and desktop browsers, with wor
 | --- | --- | --- |
 | ![Phone layout](docs/screenshots/phone.svg) | ![Tablet layout](docs/screenshots/tablet.svg) | ![Desktop layout](docs/screenshots/desktop.svg) |
 
+| Word-by-word lyrics (pinyin) | Sing card (vocal − / +, 5% steps) |
+| --- | --- |
+| ![Word-by-word lyrics](docs/screenshots/lyrics.svg) | ![Sing card](docs/screenshots/sing.svg) |
+
+| Settings | Themes | Listen together |
+| --- | --- | --- |
+| ![Settings](docs/screenshots/settings.svg) | ![Themes](docs/screenshots/themes.svg) | ![Listen together](docs/screenshots/together.svg) |
+
 ## Languages (23, worldwide)
 
 The UI supports 23 languages, follows your system / browser language by default, and can be switched in Settings: English, Español, Deutsch, 日本語, Français, Português (Brasil), Português (Portugal), Русский, Italiano, Nederlands, Polski, Română, Українська, Türkçe, العربية, עברית, हिन्दी, Bahasa Indonesia, Tiếng Việt, ไทย, 한국어, 简体中文, 繁體中文.
