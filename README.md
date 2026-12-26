@@ -1,5 +1,23 @@
 # AEXH
 
+[繁體中文](README.md) | [English](README.en.md)
+
+![贊助 Sponsorship](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9_Sponsorship-%E6%94%B6%E6%AC%BE%E5%B0%9A%E6%9C%AA%E9%96%8B%E9%80%9A_Not_yet_open-orange)
+
+**線上試用（暫時網址）：https://u6h49v-ip-122-254-47-8.tunnelmole.net**
+
+> 這是暫時的 tunnel 網址，之後會變、可能失效。固定網址確定後會更新在這裡。想穩定使用，請照下方「自己架設」跑在自己的電腦上——伴奏分離用你自己的 CPU / GPU，不消耗作者的電腦。
+
+## 截圖
+
+| 手機 | 平板 | 電腦 |
+| --- | --- | --- |
+| ![手機版面](docs/screenshots/phone.svg) | ![平板版面](docs/screenshots/tablet.svg) | ![電腦版面](docs/screenshots/desktop.svg) |
+
+## 語言（全球通用，23 種）
+
+介面支援 23 種語言，預設跟隨系統 / 瀏覽器語言，也可在設定裡切換：English、Español、Deutsch、日本語、Français、Português (Brasil)、Português (Portugal)、Русский、Italiano、Nederlands、Polski、Română、Українська、Türkçe、العربية、עברית、हिन्दी、Bahasa Indonesia、Tiếng Việt、ไทย、한국어、简体中文、繁體中文。
+
 AEXH 是可以在手機、平板與電腦瀏覽器使用的音樂播放器，支援逐字歌詞與伴唱（人聲調整）：播放時自動準備伴奏，人聲比例可用拉桿或 − / + 按鈕（5% 一格）調整，調整不中斷、不重來。iPhone / iPad 用伺服器預混單軌，Android / 電腦用雙軌即時混音。
 
 自己架設在自己的電腦上跑，伴奏分離就用你自己的 CPU / GPU，不消耗任何人的伺服器。
@@ -70,6 +88,8 @@ python server.py
 - 社群主題安裝只套 accent / bg / shape，非完整 shader；清單為快照非即時。
 - 智慧隨機、佇列拖曳、gapless 未完整。
 
-## 贊助
+## ☕ 贊助 Sponsorship
+
+![贊助一杯咖啡 Buy me a coffee](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1_Buy_me_a_coffee-%E6%94%B6%E6%AC%BE%E5%B0%9A%E6%9C%AA%E9%96%8B%E9%80%9A_Not_yet_open-orange)
 
 贊助為自願支持 AEXH 的開發與維護；與原作者 Aeri、Encore 無隸屬關係，也不是付給原作者。收款通道尚未開通，開通後會在這裡與網站「設定＞關於」標明收款對象。自己架設完全免費，不贊助也能用全部功能。
