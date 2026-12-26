@@ -2,7 +2,7 @@
 
 [繁體中文](README.md) | [English](README.en.md)
 
-![Sponsorship](https://img.shields.io/badge/Sponsorship-Not_yet_open-orange)
+![Support](https://img.shields.io/badge/Support-Not_yet_open-orange)
 
 **Try it online (temporary URL): https://u6h49v-ip-122-254-47-8.tunnelmole.net**
 
@@ -92,8 +92,8 @@ Notes:
 - Community theme installs only apply accent / bg / shape, not the full shader; the list is a snapshot, not live.
 - Smart shuffle, queue dragging and gapless are incomplete.
 
-## ☕ Sponsorship
+## ☕ Support
 
 ![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-Not_yet_open-orange)
 
-Sponsorship is voluntary support for AEXH's development and maintenance; it is not affiliated with the original authors Aeri and Encore, and is not paid to them. **No payment channel is open yet.** Once one opens, the payee will be stated here and in the site's Settings > About. Self-hosting is completely free; all features work without sponsoring.
+Support is voluntary, for AEXH's development and maintenance; it is not affiliated with the original authors Aeri and Encore, and is not paid to them. **No payment channel is open yet.** Once one opens, the payee will be stated here and in the site's Settings > About. Self-hosting is completely free; all features work without supporting.

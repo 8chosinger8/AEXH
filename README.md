@@ -2,7 +2,7 @@
 
 [繁體中文](README.md) | [English](README.en.md)
 
-![贊助 Sponsorship](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9_Sponsorship-%E6%94%B6%E6%AC%BE%E5%B0%9A%E6%9C%AA%E9%96%8B%E9%80%9A_Not_yet_open-orange)
+![支持 Support](https://img.shields.io/badge/%E6%94%AF%E6%8C%81_Support-%E6%94%B6%E6%AC%BE%E5%B0%9A%E6%9C%AA%E9%96%8B%E9%80%9A_Not_yet_open-orange)
 
 **線上試用（暫時網址）：https://u6h49v-ip-122-254-47-8.tunnelmole.net**
 
@@ -96,8 +96,8 @@ python server.py
 - 社群主題安裝只套 accent / bg / shape，非完整 shader；清單為快照非即時。
 - 智慧隨機、佇列拖曳、gapless 未完整。
 
-## ☕ 贊助 Sponsorship
+## ☕ 支持 Support
 
-![贊助一杯咖啡 Buy me a coffee](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1_Buy_me_a_coffee-%E6%94%B6%E6%AC%BE%E5%B0%9A%E6%9C%AA%E9%96%8B%E9%80%9A_Not_yet_open-orange)
+![支持一杯咖啡 Buy me a coffee](https://img.shields.io/badge/%E6%94%AF%E6%8C%81%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1_Buy_me_a_coffee-%E6%94%B6%E6%AC%BE%E5%B0%9A%E6%9C%AA%E9%96%8B%E9%80%9A_Not_yet_open-orange)
 
-贊助為自願支持 AEXH 的開發與維護；與原作者 Aeri、Encore 無隸屬關係，也不是付給原作者。收款通道尚未開通，開通後會在這裡與網站「設定＞關於」標明收款對象。自己架設完全免費，不贊助也能用全部功能。
+支持為自願，用於 AEXH 的開發與維護；與原作者 Aeri、Encore 無隸屬關係，也不是付給原作者。收款通道尚未開通，開通後會在這裡與網站「設定＞關於」標明收款對象。自己架設完全免費，不支持也能用全部功能。
