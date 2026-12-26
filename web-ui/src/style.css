@@ -1,0 +1,1856 @@
+/* AEXH — Encore+Sing 規格數值為底（encore-to-web-assessment.md §2.1）
+   標準擇一：原始碼數值。手機斷點 <600、TABS_H=58、compact 列、
+   NP 控制區 184、大伴唱鈕 168x46、桌面側欄 236 / 播放列 86。 */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;width:100%;overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+body{font-family:Inter,system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;background:#0c0a0e}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+input,select{font:inherit;max-width:100%;min-width:0}
+img{max-width:100%}
+h1,h2,h3,p,button,input,label,span{writing-mode:horizontal-tb}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+input[type=range]{accent-color:var(--accent);cursor:pointer}
+
+:root{
+  --bg:#0c0a0e;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.09);
+  --text:#f5f2f7;--dim:#b2acba;--accent:#ff4e45;--bar:rgba(10,8,12,.92);
+}
+.app{background:var(--bg);color:var(--text);height:100dvh;width:100%;max-width:100vw;
+  display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 86px;
+  position:relative;overflow:hidden}
+.app-bg{position:absolute;inset:0;transform:scale(1.25);background-size:cover;background-position:center;
+  filter:blur(90px) saturate(1.4);opacity:.3;pointer-events:none}
+.muted{color:var(--dim)} .small{font-size:12.5px} .pad{padding:8px 4px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+h1.page-title{font-size:30px;margin:6px 0 18px;overflow-wrap:break-word}
+h2{font-size:21px;margin:0}
+.row-gap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%}
+.liked{color:var(--accent)}
+
+/* 桌面側欄 236 */
+.sidebar{position:relative;z-index:2;background:var(--panel);backdrop-filter:blur(18px);
+  padding:18px 12px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:9px;padding:2px 6px 16px;font-size:21px}
+.logo-dot{background:var(--accent);color:#fff;border-radius:50%;width:32px;height:32px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:10px;
+  color:var(--dim);font-size:15px;text-align:left;white-space:nowrap}
+.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item.on{background:rgba(255,255,255,.10);color:var(--text);font-weight:600}
+.nav-icon{display:flex;flex:none}
+.side-note{margin-top:auto;padding:12px;color:var(--dim);font-size:12.5px;line-height:1.6}
+.tab-bar{display:none}
+
+/* 主欄 */
+.main-col{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 24px 8px}
+.search-wrap{position:relative;flex:1 1 auto;max-width:520px;min-width:0;display:flex;align-items:center}
+.search-icon{position:absolute;left:15px;display:flex;opacity:.8;pointer-events:none}
+.search-input{width:100%;height:46px;border-radius:999px;border:1px solid transparent;
+  background:rgba(255,255,255,.10);color:var(--text);padding:0 50px 0 46px;outline:none}
+.search-input:focus{border-color:var(--accent);background:rgba(255,255,255,.13)}
+.search-input::placeholder{color:var(--dim)}
+.search-headphones{position:absolute;right:10px;display:flex;color:var(--dim);padding:6px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--panel2);flex:none;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
+.status-line{margin:2px 24px 0;color:var(--accent);font-size:13px}
+.content{flex:1;overflow-y:auto;overflow-x:clip;min-width:0;max-width:100%;padding:10px 28px 40px;min-height:0}
+.page{animation:fadein .25s ease;min-width:0;max-width:100%}
+.page.narrow{max-width:640px}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* chips / 按鈕 */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 18px;max-width:100%}
+.chip{background:rgba(255,255,255,.10);color:var(--text);border-radius:13px;
+  padding:0 17px;min-height:44px;font-size:15px;display:inline-flex;align-items:center;
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{background:rgba(255,255,255,.17)}
+.chip.on{background:#fff;color:#000;font-weight:600}
+.pill-btn{background:rgba(255,255,255,.11);color:var(--text);border-radius:999px;
+  padding:11px 20px;min-height:46px;font-size:15px;font-weight:600;white-space:nowrap}
+.pill-btn:hover{background:rgba(255,255,255,.19)}
+.pill-btn.primary{background:#fff;color:#000}
+.pill-btn.danger{color:#ff7b7b}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;
+  justify-content:center;color:var(--dim);flex:none}
+.icon-btn:hover{background:rgba(255,255,255,.09);color:var(--text)}
+.text-input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  color:var(--text);border-radius:12px;padding:12px 16px;outline:none;min-width:0;flex:1;height:50px;font-size:16px}
+
+/* shelf / card：橫向滑動、下一張露邊、無箭頭 */
+.section{margin:26px 0;min-width:0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.shelf{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding-bottom:8px;
+  scrollbar-width:none;max-width:100%}
+.shelf::-webkit-scrollbar{display:none}
+.card{position:relative;width:164px;flex:none;cursor:pointer;padding:6px;border-radius:12px;min-width:0}
+.card:hover{background:rgba(255,255,255,.05)}
+.card-cover{position:relative;width:152px;height:152px;margin-bottom:10px}
+.card-cover .cover,.card-cover .cover-ph{width:152px;height:152px;border-radius:8px}
+.card-play{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;
+  background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center}
+.card-meta{display:flex;align-items:flex-start;gap:2px;min-width:0}
+.card-text{flex:1;min-width:0}
+.card b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{display:block;color:var(--dim);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.card-dots{width:30px;height:34px}
+.cover{object-fit:cover;border-radius:5px;flex:none;background:rgba(255,255,255,.07)}
+.cover-ph{display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  color:var(--dim);border-radius:5px;flex:none;font-size:18px}
+
+/* 歌曲列 compact */
+.track-row{display:flex;align-items:center;gap:13px;padding:8px 8px;border-radius:9px;
+  cursor:pointer;min-width:0;width:100%;max-width:100%;min-height:60px}
+.track-row:hover{background:rgba(255,255,255,.06)}
+.track-row.playing{background:rgba(255,255,255,.05)}
+.track-row.playing .track-meta b{color:var(--accent)}
+.rank{width:24px;text-align:center;color:var(--dim);font-weight:600;flex:none}
+.track-meta{flex:1;min-width:0}
+.track-meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-meta small{display:block;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.track-dur{color:var(--dim);font-size:13px;flex:none;min-width:36px;text-align:right}
+.track-row .dots{flex:none}
+
+/* 探索 mood */
+.mood-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:11px}
+.mood-tile{height:80px;border-radius:13px;color:#fff;font-size:16.5px;font-weight:700;
+  text-align:left;padding:15px}
+.mood-0{background:linear-gradient(135deg,#b45309,#78350f)}
+.mood-1{background:linear-gradient(135deg,#0f766e,#134e4a)}
+.mood-2{background:linear-gradient(135deg,#be185d,#831843)}
+.mood-3{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.mood-4{background:linear-gradient(135deg,#6d28d9,#4c1d95)}
+.mood-5{background:linear-gradient(135deg,#15803d,#14532d)}
+
+/* collection */
+.collection-head{display:flex;gap:28px;align-items:flex-end;margin:14px 0 18px;flex-wrap:wrap;min-width:0}
+.collection-cover{width:210px;height:210px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.collection-meta{min-width:0}
+.collection-meta h1{font-size:36px;margin:4px 0 12px;line-height:1.15;overflow-wrap:break-word}
+
+/* 設定 */
+.setting-group{font-size:14px;color:var(--dim);font-weight:600;margin:24px 0 10px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);min-height:58px;font-size:15px}
+.model-btns{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:10px 0 16px}
+.model-btn{text-align:left;background:var(--panel2);border:2px solid transparent;
+  border-radius:14px;padding:15px;min-height:72px;display:flex;flex-direction:column;gap:4px}
+.model-btn b{font-size:17px}
+.model-btn small{color:var(--dim);font-size:13px;line-height:1.4}
+.model-btn.on{border-color:var(--accent);background:rgba(255,78,69,.13)}
+.prep-pills{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 14px}
+
+/* Compact 播放列：進度線 2px、封面左距 12、歌名 15 / 歌手 13、
+   伴唱膠囊 64x34 r17、三鍵各 44 寬、右距 8 */
+.player-bar{grid-column:1/-1;position:relative;z-index:30;background:var(--bar);
+  backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column}
+.progress-track{height:2px;background:rgba(255,255,255,.16);flex:none}
+.progress-track.big{height:6px;border-radius:4px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:var(--accent);transition:width .3s}
+.bar-inner{flex:1;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;min-height:0;min-width:0}
+.bar-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1;cursor:pointer}
+.bar-left .cover,.bar-left .cover-ph{width:48px;height:48px;border-radius:5px}
+.bar-meta{min-width:0}
+.bar-meta b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-meta small{display:block;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sing-capsule{width:64px;height:34px;border-radius:17px;flex:none;
+  background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:600;white-space:nowrap}
+.sing-capsule.on{background:var(--accent)}
+.bar-transport{display:flex;align-items:center;flex:none}
+.bar-btn{width:44px;height:48px;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.bar-extra{display:flex;align-items:center;gap:8px;flex:none}
+.bar-time{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.volume{width:82px}
+
+/* Now Playing */
+.now-playing{position:fixed;inset:0 0 86px 236px;z-index:40;background:var(--bg);
+  overflow:hidden;display:flex;flex-direction:column;animation:fadein .25s ease}
+.np-bg{position:absolute;inset:0;transform:scale(1.3);background-size:cover;background-position:center;
+  filter:blur(80px) saturate(1.5) brightness(.55);opacity:.85;pointer-events:none}
+.np-head{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.np-tabs{display:flex;gap:8px}
+.np-tabs .chip{min-height:40px;border-radius:999px;font-size:14.5px}
+.np-body{position:relative;flex:1;display:grid;grid-template-columns:minmax(300px,1fr) 1.2fr;
+  gap:44px;padding:8px 48px 20px;min-height:0;min-width:0}
+.np-left{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.np-left .cover,.np-left .cover-ph{width:min(400px,100%);height:auto;aspect-ratio:1;
+  border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.np-left h1{font-size:27px;margin:22px 0 4px;line-height:1.2;overflow-wrap:break-word}
+.np-artist{font-size:16.5px;margin:0;color:var(--dim);cursor:pointer}
+.np-right{min-height:0;min-width:0;display:flex;flex-direction:column}
+.np-lyrics{overflow-y:auto;padding:16vh 8px;line-height:1.45;font-weight:700;scrollbar-width:none}
+.np-lyrics::-webkit-scrollbar{display:none}
+.np-lyrics p{color:rgba(255,255,255,.38);cursor:pointer;margin:16px 0;transition:color .2s}
+.np-lyrics p.active{color:#fff}
+.np-lyrics .lyric-msg{color:var(--dim);font-size:15px;font-weight:500}
+.np-queue{overflow-y:auto;padding-top:8px}
+/* NP 控制區（桌面同構、手機 184 高） */
+.np-controls{position:relative;padding:14px 24px calc(16px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:10px}
+.np-seek-wrap{width:min(720px,100%)}
+.np-seek{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;outline:none;cursor:pointer}
+.np-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff}
+.np-seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.np-times{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:6px}
+/* 大伴唱鈕 168x46 r23 19px semibold */
+.sing-big{width:168px;height:46px;border-radius:23px;background:rgba(255,255,255,.14);
+  color:#fff;font-size:19px;font-weight:600;white-space:nowrap}
+.sing-big.on{background:var(--accent)}
+.np-transport{display:flex;align-items:center;justify-content:center;gap:min(88px,9vw)}
+.tp-btn{width:52px;height:52px;position:relative;display:inline-flex;align-items:center;
+  justify-content:center;color:#fff}
+.tp-btn.active{color:var(--accent)}
+.tp-btn sup{font-size:10px;color:var(--accent)}
+.tp-dot{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.tp-play{width:60px;height:60px;border-radius:50%;background:#fff;color:#000;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+/* Sing 面板 */
+.sing-popover{position:fixed;right:22px;bottom:88px;width:350px;max-width:calc(100vw - 20px);
+  max-height:calc(100dvh - 110px);overflow-y:auto;z-index:55;
+  background:rgba(26,21,34,.97);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;
+  box-shadow:0 24px 70px rgba(0,0,0,.6);animation:fadein .18s ease}
+.sing-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sing-head b{font-size:16px}
+.sing-desc{font-size:13.5px;line-height:1.55;margin:6px 0;color:var(--dim)}
+.sing-msg{font-size:13.5px;color:var(--accent);line-height:1.5}
+.sing-row{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  font-size:14px;margin:13px 0 4px}
+.sing-row input[type=range]{width:170px}
+.wide-range{width:100%;height:36px}
+.sing-scale{display:flex;justify-content:space-between;color:var(--dim);font-size:12px}
+.sing-actions{margin-top:16px}
+
+/* 歌曲選單 */
+.menu-backdrop{position:fixed;inset:0;z-index:64;background:rgba(0,0,0,.35)}
+.song-menu{position:fixed;z-index:65;right:22px;bottom:88px;width:270px;max-width:calc(100vw - 16px);
+  background:rgba(28,23,36,.98);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:8px;box-shadow:0 22px 60px rgba(0,0,0,.6);animation:fadein .14s ease;
+  max-height:78dvh;overflow-y:auto}
+.menu-head{display:flex;gap:11px;align-items:center;padding:8px 10px;
+  border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:5px;min-width:0}
+.menu-item{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:10px;
+  font-size:15.5px;color:var(--text)}
+.menu-item:hover{background:rgba(255,255,255,.09)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;
+  background:rgba(38,32,48,.97);color:#fff;border:1px solid rgba(255,255,255,.13);
+  border-radius:999px;padding:11px 22px;font-size:13.5px;max-width:calc(100vw - 24px);
+  text-align:center;overflow-wrap:break-word}
+
+/* ===== 手機 <600（Encore phone()）：無側欄、底部 5 分頁 TABS_H=58 ===== */
+@media(max-width:599px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto 58px;width:100%;
+    padding-bottom:env(safe-area-inset-bottom)}
+  .sidebar{display:none}
+  .main-col{grid-column:1;grid-row:1}
+  .player-bar{grid-column:1;grid-row:2}
+  .bar-extra{display:flex;flex:none}
+  .bar-extra>*:not(.sing-capsule){display:none!important}
+  .bar-left .cover,.bar-left .cover-ph{
+    width:clamp(36px,13vw,52px);height:clamp(36px,13vw,52px)}
+  .tab-bar{grid-column:1;grid-row:3;display:flex;background:rgba(5,5,6,.97);
+    border-top:1px solid rgba(255,255,255,.06);z-index:30}
+  .tab-item{flex:1;display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-start;padding-top:5px;color:rgba(255,255,255,.72);min-width:0}
+  .tab-capsule{width:52px;height:28px;border-radius:14px;display:flex;
+    align-items:center;justify-content:center}
+  .tab-item.on{color:#fff;font-weight:600}
+  .tab-item.on .tab-capsule{background:rgba(255,78,69,.22)}
+  .tab-label{font-size:11px;margin-top:2px;white-space:nowrap}
+  .topbar{padding:12px 14px 6px}
+  .search-input{height:52px;font-size:16px}
+  .avatar{display:none}
+  .status-line{margin:2px 14px 0}
+  .content{padding:6px 14px 26px}
+  h1.page-title{font-size:26px}
+  .chips{flex-wrap:wrap;gap:9px}
+  .chip{min-height:46px;font-size:15.5px}
+  .section-head h2{font-size:24px}
+  .shelf{gap:14px;margin:0;padding:0 0 10px;width:100%;scroll-snap-type:x proximity}
+  .card{width:43vw;max-width:196px;padding:0;scroll-snap-align:start}
+  .card-cover{width:100%;height:auto;aspect-ratio:1}
+  .card-cover .cover,.card-cover .cover-ph{width:100%;height:100%;border-radius:10px}
+  .card b{font-size:15.5px}
+  .mood-wall{grid-template-columns:repeat(2,1fr)}
+  .collection-head{flex-direction:column;align-items:center;text-align:center;gap:15px}
+  .collection-cover{width:min(230px,62vw);height:auto;aspect-ratio:1}
+  .collection-meta h1{font-size:25px}
+  .collection-meta .row-gap{justify-content:center}
+  /* NP 全屏，控制區 184 取代播放列+分頁列，頂邊不跳動 */
+  .now-playing{inset:0;z-index:60}
+  .np-head{padding:10px 12px 2px}
+  .np-body{grid-template-columns:1fr;gap:8px;padding:4px 18px 8px;overflow-y:auto}
+  .np-left{align-items:center;text-align:center}
+  .np-left .cover,.np-left .cover-ph{width:min(300px,76vw)}
+  .np-left h1{font-size:22px;margin:15px 0 3px}
+  .np-artist{font-size:15px}
+  .np-lyrics{padding:6vh 4px;text-align:center}
+  .np-controls{height:184px;flex:none;padding:0 24px calc(10px + env(safe-area-inset-bottom));
+    justify-content:flex-start}
+  .np-seek-wrap{width:calc(100vw - 48px);margin-top:22px}
+  .np-seek{height:4px}
+  .np-times{margin-top:5px}
+  .sing-big{margin-top:8px}
+  .np-transport{margin-top:auto;margin-bottom:6px;gap:min(88px,7vw)}
+  .sing-popover{left:10px;right:10px;width:auto;bottom:calc(58px + 74px + 8px)}
+  .song-menu{left:8px;right:8px;width:auto;bottom:calc(58px + 82px)}
+  .toast{bottom:calc(58px + 88px)}
+  .model-btn{min-height:78px}
+}
+/* 平板 600-900：側欄收成圖示欄 */
+@media(min-width:600px) and (max-width:900px){
+  .app{grid-template-columns:72px 1fr}
+  .sidebar{align-items:center;padding:18px 8px}
+  .brand b,.nav-label,.side-note{display:none}
+  .nav-item{justify-content:center;width:48px;height:48px;padding:11px}
+  .now-playing{left:72px}
+  .bar-extra .volume{display:none}
+  .np-body{gap:26px;padding:8px 26px 18px}
+}
+
+/* 搜尋頁（Encore）：標題不溢出、篩選列橫滑、歌曲分段、列等比例 */
+.search-page{width:100%;min-width:0;overflow-x:clip}
+.search-title{font-size:clamp(20px,5.6vw,26px);margin:8px 0 12px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.search-filters{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;margin:0 0 14px;padding-bottom:2px;max-width:100%}
+.search-filters::-webkit-scrollbar{display:none}
+.search-filters .chip{flex:none}
+.search-section-title{font-size:clamp(18px,5vw,22px);margin:14px 0 8px;font-weight:700}
+@media(max-width:599px){
+  .main-col,.player-bar,.tab-bar{min-width:0;max-width:100%;width:100%}
+  .topbar{min-width:0;max-width:100%}
+  .bar-inner{max-width:100%;overflow:hidden}
+  .bar-left{overflow:hidden}
+  .bar-meta{flex:1;min-width:0}
+  .track-row{gap:clamp(9px,3vw,13px);padding:8px 2px}
+  .track-row .cover,.track-row .cover-ph{width:clamp(42px,12.5vw,52px);
+    height:clamp(42px,12.5vw,52px);border-radius:6px}
+  .track-row .icon-btn{width:36px;height:40px}
+  .track-dur{min-width:34px}
+  .content{padding-left:clamp(12px,4vw,16px);padding-right:clamp(12px,4vw,16px)}
+  .topbar{padding-left:clamp(12px,4vw,16px);padding-right:clamp(12px,4vw,16px)}
+}
+
+/* ===== 桌面 >=901：照 Aeri 截圖 1:1（手機/平板規則不動） ===== */
+.desk-only{display:none!important}
+.desk-only-block{display:none}
+@media(min-width:901px){
+  .desk-only{display:inline-flex!important}
+  .desk-only-block{display:block}
+  .app{grid-template-columns:236px minmax(0,1fr)}
+  .app.side-collapsed{grid-template-columns:72px minmax(0,1fr)}
+  .app.side-collapsed .brand b,.app.side-collapsed .nav-label,
+  .app.side-collapsed .side-login,.app.side-collapsed .side-note{display:none}
+  .app.side-collapsed .sidebar{align-items:center;padding:14px 8px}
+  .app.side-collapsed .brand{flex-direction:column;padding-bottom:12px}
+  .app.side-collapsed .nav-item{justify-content:center;width:48px;height:48px;padding:11px}
+  .app.side-collapsed .now-playing{left:72px}
+  /* 側欄：漢堡+logo、導覽、登入區、底部設定 */
+  .sidebar{background:rgba(18,17,24,.72);padding:14px 12px 12px;gap:4px}
+  .brand{padding:2px 4px 18px;gap:10px}
+  .brand b{font-size:22px;font-weight:800;letter-spacing:.01em}
+  .brand-menu{width:36px;height:36px;color:var(--text)}
+  .logo-dot{width:34px;height:34px}
+  .nav-item{padding:11px 12px;border-radius:9px;font-size:15px;gap:15px}
+  .side-login{margin-top:14px;padding:16px 12px 4px;border-top:1px solid rgba(255,255,255,.09)}
+  .side-login p{color:var(--dim);font-size:13.5px;line-height:1.55;margin:0 0 12px}
+  .login-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
+    color:var(--text);border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600}
+  .login-pill:hover{background:rgba(255,255,255,.2)}
+  .side-note{margin-top:auto;padding:12px;font-size:12px}
+  .side-settings{margin-top:6px}
+  /* 頂欄：‹›重新整理 + 膠囊搜尋 + 耳機 + 頭像 */
+  .topbar{padding:16px 28px 10px;gap:14px}
+  .top-nav{display:inline-flex!important;gap:2px;flex:none}
+  .top-nav .icon-btn{width:36px;height:36px;color:var(--dim)}
+  .search-wrap{max-width:640px}
+  .search-input{height:44px;background:rgba(255,255,255,.09)}
+  .avatar{width:38px;height:38px;background:rgba(255,255,255,.1);color:var(--text);margin-left:auto}
+  .content{padding:6px 32px 44px}
+  .qp-shelf{display:none}
+  /* Quick picks 雙欄 */
+  .quick-picks{margin-top:10px}
+  .qp-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .qp-row{display:flex;align-items:center;gap:14px;padding:8px;border-radius:9px;cursor:pointer;min-width:0}
+  .qp-row:hover{background:rgba(255,255,255,.06)}
+  .qp-row.playing .track-meta b{color:var(--accent)}
+  .qp-row .cover,.qp-row .cover-ph{width:56px;height:56px;border-radius:6px}
+  .qp-row .track-meta b{font-size:15px}
+  .qp-row .track-meta small{font-size:13px}
+  /* shelf：eyebrow+大標題+方形卡+箭頭 */
+  .section{margin:30px 0}
+  .section-head h2{font-size:27px;font-weight:800;letter-spacing:-.01em}
+  .eyebrow{font-size:11.5px;font-weight:700}
+  .shelf-arrows{display:inline-flex!important;gap:2px;flex:none}
+  .card{width:212px;padding:6px}
+  .card-cover{width:200px;height:200px}
+  .card-cover .cover,.card-cover .cover-ph{width:200px;height:200px;border-radius:8px}
+  .card-play{left:auto;top:auto;right:10px;bottom:10px;width:42px;height:42px;
+    background:rgba(0,0,0,.55);opacity:0;transition:opacity .15s}
+  .card:hover .card-play{opacity:1}
+  .card b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    font-size:15px;line-height:1.35}
+  .card small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    font-size:13px;line-height:1.4}
+  /* 播放列：頂進度線、左封面歌名愛心、中 transport 大圓播放、右時間音量圖示群 */
+  .progress-track{height:3px}
+  .progress-fill{background:#3ea6ff}
+  .bar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:12px;padding:0 18px 0 14px}
+  .bar-left{flex:none;min-width:0}
+  .bar-left .cover,.bar-left .cover-ph{width:56px;height:56px;border-radius:6px}
+  .bar-meta b{font-size:15px}
+  .bar-like{display:inline-flex!important;gap:0;margin-left:10px;flex:none}
+  .bar-like .icon-btn{width:36px;height:36px}
+  .sing-capsule{width:auto;min-width:64px;padding:0 14px;margin-right:10px}
+  .bar-transport{gap:6px;justify-content:center}
+  .bar-btn{width:42px;height:46px;color:var(--dim);position:relative}
+  .bar-btn:hover{color:#fff}
+  .bar-btn.active{color:var(--accent)}
+  .bar-btn sup{font-size:10px;color:var(--accent)}
+  .bar-btn.play{width:52px;height:52px;border-radius:50%;background:#fff;color:#000;flex:none}
+  .bar-btn.play:hover{color:#000;transform:scale(1.04)}
+  .bar-extra{justify-self:end;gap:4px}
+  .bar-time{font-size:13px;margin-right:6px}
+  .bar-vol-icon{color:var(--dim);align-items:center}
+  .volume{width:96px}
+  .bar-extra .icon-btn{width:38px;height:38px}
+}
+
+/* 設定照 Encore/Aeri：標題+關閉、搜尋設定、分組類別、子頁 */
+.settings-page{max-width:920px}
+.settings-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.settings-head h1{font-size:26px;margin:0}
+.settings-search{position:relative;display:flex;align-items:center;margin-bottom:8px}
+.settings-search-input{width:100%;height:48px;border-radius:12px;border:0;
+  background:rgba(255,255,255,.09);color:var(--text);padding:0 44px 0 44px;outline:none;font-size:16px}
+.settings-search-input::placeholder{color:var(--dim)}
+.settings-slash{position:absolute;right:14px;color:var(--dim);border:1px solid rgba(255,255,255,.18);
+  border-radius:6px;padding:1px 8px;font-size:13px}
+.settings-cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start}
+.settings-cat{display:flex;align-items:center;gap:15px;width:100%;text-align:left;
+  padding:13px 10px;border-radius:10px;font-size:15.5px;color:var(--text);min-height:52px}
+.settings-cat:hover{background:rgba(255,255,255,.06)}
+.settings-cat.on{background:rgba(255,255,255,.10);font-weight:600}
+.settings-cat-label{flex:1}
+.settings-cat>svg:last-child{color:var(--dim)}
+.settings-body{min-width:0;padding-top:6px}
+.settings-body-title{font-size:21px;margin:0 0 14px}
+.settings-back{display:none;align-items:center;gap:4px;color:var(--dim);font-size:15px;padding:6px 0}
+.set-note{line-height:1.65}
+@media(max-width:900px){
+  .settings-cols{grid-template-columns:minmax(0,1fr);gap:0}
+  .settings-body{display:none}
+  .settings-page.cat-open .settings-list{display:none}
+  .settings-page.cat-open .settings-body{display:block}
+  .settings-back{display:inline-flex}
+  .settings-page.cat-open .settings-search{display:none}
+}
+
+/* 設定全屏 modal（Aeri）：左欄搜尋+分組、右欄麵包屑+卡片 */
+/* Portal 掛 body + z-index 200：全屏覆蓋主側欄（底部留 86 播放列，照 Aeri） */
+.settings-modal{position:fixed;inset:0 0 86px 0;z-index:200;background:#111014;color:var(--text);
+  display:grid;grid-template-columns:340px minmax(0,1fr);animation:fadein .2s ease}
+.settings-left{border-right:1px solid rgba(255,255,255,.08);padding:22px 18px;
+  overflow-y:auto;background:rgba(255,255,255,.02);min-width:0}
+.settings-left .settings-head{margin:0 0 16px}
+.settings-left .settings-head h1{font-size:24px}
+.settings-close-mobile{display:none}
+.settings-right{padding:22px 36px 40px;overflow-y:auto;min-width:0}
+.settings-crumb{display:flex;align-items:center;gap:8px;color:var(--dim);
+  font-size:15px;margin-bottom:22px}
+.settings-crumb b{color:var(--text)}
+.settings-close{margin-left:auto}
+.set-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:8px 22px 18px;max-width:760px}
+.set-card .setting-row:last-child{border-bottom:0}
+@media(max-width:599px){
+  .settings-modal{inset:0 0 calc(132px + env(safe-area-inset-bottom)) 0}
+}
+@media(max-width:900px){
+  .settings-modal{grid-template-columns:minmax(0,1fr)}
+  .settings-right{display:none;padding:18px}
+  .settings-modal.cat-open .settings-left{display:none}
+  .settings-modal.cat-open .settings-right{display:block}
+  .settings-close-mobile{display:inline-flex}
+  .settings-back{display:inline-flex}
+}
+
+/* 首頁心情 chips 單列橫滑（照 Encore/Aeri，不換行） */
+.home-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  padding-bottom:4px}
+.home-chips::-webkit-scrollbar{display:none}
+.home-chips .chip{flex:none}
+
+/* 搜尋頁照 Aeri：左最相關大卡、右歌曲列表、下藝人圓頭像 */
+.search-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:36px;align-items:start}
+.top-card{cursor:pointer;min-width:0}
+.top-cover{position:relative;width:100%;aspect-ratio:1;margin-bottom:14px}
+.top-cover .cover,.top-cover .cover-ph{width:100%;height:100%;border-radius:12px}
+.top-play{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;
+  background:#fff;color:#000;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.top-title{display:block;font-size:22px;font-weight:800;line-height:1.25;margin-bottom:5px;
+  overflow-wrap:break-word}
+.search-songs{min-width:0}
+.search-songs-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.artist-row{display:flex;gap:22px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.artist-row::-webkit-scrollbar{display:none}
+.artist-card{flex:none;width:150px;text-align:center;cursor:pointer;min-width:0}
+.artist-avatar{width:130px;height:130px;border-radius:50%;object-fit:cover;
+  display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.artist-card b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artist-card small{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+@media(max-width:900px){
+  .search-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .top-cover{max-width:340px}
+}
+
+/* ===== Now Playing 照 Aeri 截圖 + 響應式：手機 Encore / iPad / 桌面 Aeri ===== */
+.now-playing{inset:0 0 86px 0;z-index:45}
+.app.side-collapsed .now-playing{left:0}
+.np-head{justify-content:flex-start;padding:12px 18px 4px;gap:12px}
+.np-close{flex:none}
+.np-topbar{margin-left:auto;display:flex;align-items:center;gap:6px;max-width:100%;
+  overflow-x:auto;scrollbar-width:none;padding:4px}
+.np-topbar::-webkit-scrollbar{display:none}
+.np-codec{flex:none;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:7px 13px;font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap}
+.np-tab{flex:none;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600;color:#fff;white-space:nowrap}
+.np-tab.on{background:#fff;color:#111}
+.np-more{flex:none}
+.np-body{grid-template-columns:minmax(280px,.92fr) 1.08fr;gap:clamp(28px,4.5vw,72px);
+  padding:10px clamp(28px,5vw,84px) 28px;align-items:center}
+.np-left{justify-content:center}
+.np-left .cover,.np-left .cover-ph{width:min(520px,38vw,58dvh);border-radius:14px}
+.np-left h1{font-size:clamp(24px,2.4vw,34px);margin-top:26px}
+.np-artist{font-size:clamp(15px,1.4vw,19px)}
+.np-right{height:100%;max-height:100%}
+.np-lyrics{padding:22dvh 6px 26dvh;scrollbar-width:none}
+.lyric-line{margin:0 0 clamp(30px,4.5dvh,52px);cursor:pointer}
+.lyric-line p{margin:0;font-size:clamp(30px,3.1vw,46px);line-height:1.28;font-weight:800;
+  color:rgba(255,255,255,.34);letter-spacing:.01em;transition:color .25s}
+.lyric-line.near p{color:rgba(255,255,255,.52)}
+.lyric-line.active p{color:#fff}
+.lyric-line .ch{color:rgba(255,255,255,.34);transition:color .12s}
+.lyric-line.active .ch.sung{color:#fff}
+.lyric-line.active .ch:not(.sung){color:rgba(255,255,255,.45)}
+.lyric-pinyin{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);
+  border-radius:10px;padding:5px 14px;font-size:clamp(15px,1.5vw,21px);font-weight:600;
+  color:rgba(255,255,255,.55);line-height:1.35}
+.lyric-line.active .lyric-pinyin{color:rgba(255,255,255,.92);background:rgba(255,255,255,.2)}
+.np-list{overflow-y:auto;padding:18px 4px 30px;scrollbar-width:none;height:100%}
+.np-list::-webkit-scrollbar{display:none}
+.np-autoplay{display:flex;align-items:center;gap:11px;font-size:15.5px;font-weight:600;
+  color:rgba(255,255,255,.88);padding:8px 10px 16px}
+.np-check{width:24px;height:24px;border-radius:50%;flex:none;display:inline-flex;
+  align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.4);color:#111}
+.np-check.on{background:#e8b06a;border-color:#e8b06a}
+.np-row{display:flex;align-items:center;gap:14px;padding:9px 12px;border-radius:12px;cursor:pointer;min-width:0}
+.np-row:hover{background:rgba(255,255,255,.08)}
+.np-row.playing{background:rgba(255,255,255,.13)}
+.np-row.playing .track-meta b{color:#e8b06a}
+.np-row .track-meta{flex:1;min-width:0}
+.np-row .track-meta b{font-size:16px}
+.np-row-cover{position:relative;flex:none;display:inline-flex}
+.np-row-cover .cover,.np-row-cover .cover-ph{width:48px;height:48px;border-radius:7px}
+.np-eq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;
+  background:rgba(0,0,0,.35);border-radius:7px}
+.np-eq i{width:3.5px;background:#fff;border-radius:2px;animation:npeq .8s ease-in-out infinite alternate}
+.np-eq i:nth-child(1){height:12px}.np-eq i:nth-child(2){height:18px;animation-delay:.2s}
+.np-eq i:nth-child(3){height:9px;animation-delay:.4s}
+@keyframes npeq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.np-related-title{font-size:clamp(24px,2.6vw,36px);font-weight:800;margin:6px 12px 18px}
+.np-controls{display:none}
+/* Sing 卡照 Aeri：右上深色卡 */
+.sing-popover{top:60px;right:clamp(16px,4vw,64px);bottom:auto;width:min(392px,calc(100vw - 24px));
+  z-index:70;background:rgba(24,20,32,.96);border-radius:18px;padding:20px 22px}
+.sing-vocals-head{margin:0 0 2px;font-size:16px;font-weight:700}
+.sing-vocal-range{-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;outline:none}
+.sing-vocal-range::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff}
+.sing-vocal-range::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#fff}
+.sing-model{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  background:rgba(255,255,255,.1);border-radius:11px;padding:13px 15px;font-size:15.5px;font-weight:600}
+.sing-desc{margin:11px 2px 0;font-size:14px}
+.sing-actions{margin-top:16px}
+.sing-actions .pill-btn{background:rgba(255,255,255,.14);border-radius:999px;padding:10px 22px;font-weight:600}
+/* ⋮ 選單照 Aeri：右上深色卡 */
+.song-menu{top:60px;right:clamp(12px,3vw,44px);bottom:auto;width:min(348px,calc(100vw - 20px));
+  z-index:72;background:rgba(26,22,34,.98);border-radius:18px;padding:10px 12px}
+.menu-icons{display:flex;justify-content:space-between;padding:6px 8px 12px;
+  border-bottom:1px solid rgba(255,255,255,.1)}
+.menu-sleep{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:15px 10px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px}
+.menu-sleep-opts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.sleep-opt{font-size:12.5px;color:var(--dim);border-radius:999px;padding:5px 10px;
+  background:rgba(255,255,255,.07);white-space:nowrap}
+.sleep-opt.on{background:#fff;color:#111;font-weight:700}
+.song-menu .menu-item{display:flex;align-items:center;gap:15px;padding:14px 10px;font-size:16px}
+/* iPad 平板 600–1100：雙欄等比例、頂部分頁可橫滑 */
+@media(min-width:600px) and (max-width:1100px){
+  .now-playing{inset:0 0 86px 0;left:0}
+  .np-body{grid-template-columns:minmax(240px,.9fr) 1.1fr;gap:clamp(20px,3.5vw,40px);
+    padding:8px clamp(20px,4vw,44px) 22px}
+  .np-left .cover,.np-left .cover-ph{width:min(420px,36vw,52dvh)}
+  .lyric-line p{font-size:clamp(26px,3.6vw,38px)}
+  .lyric-pinyin{font-size:clamp(14px,1.9vw,18px)}
+  .np-codec{display:none}
+}
+/* 手機 ≤599 Encore：單欄、封面在上、歌詞下、184 控制區 */
+@media(max-width:599px){
+  .now-playing{inset:0;z-index:60}
+  .np-head{padding:10px 10px 2px;gap:6px}
+  .np-codec{display:none}
+  .np-tab{padding:7px 13px;font-size:13.5px}
+  .np-body{grid-template-columns:minmax(0,1fr);gap:6px;padding:4px 18px 6px;
+    overflow-y:auto;align-items:start}
+  .np-left{align-items:center;text-align:center}
+  .np-left .cover,.np-left .cover-ph{width:min(300px,74vw,38dvh)}
+  .np-left h1{font-size:22px;margin-top:14px}
+  .np-right{min-height:180px}
+  .np-lyrics{padding:5dvh 2px 8dvh;text-align:center}
+  .lyric-line{margin-bottom:26px}
+  .lyric-line p{font-size:clamp(23px,6.4vw,29px)}
+  .lyric-pinyin{font-size:14.5px}
+  .np-list{padding-top:8px}
+  .np-controls{display:flex;height:184px;flex:none}
+  .sing-popover{top:auto;left:10px;right:10px;width:auto;bottom:calc(184px + 8px)}
+  .song-menu{top:auto;left:8px;right:8px;width:auto;bottom:calc(58px + 82px)}
+}
+/* 量測校準（Aeri 截圖 1521 寬 + aeri-ui-spec）：固定尺寸桌面、vw 等比例縮放 */
+.np-tab{height:34px;padding:0 16px;font-size:14px;display:inline-flex;align-items:center}
+.np-codec{height:34px;display:inline-flex;align-items:center;font-size:13px;padding:0 14px}
+.np-left h1{font-size:clamp(22px,1.85vw,28px)}
+.np-artist{font-size:clamp(14px,1.12vw,17px)}
+.np-row{min-height:64px;padding:8px 12px}
+.np-row .track-meta b{font-size:15px}
+.np-row .track-meta small{font-size:13px}
+.np-row .track-dur{font-size:13.5px}
+.sing-model{min-height:44px}
+.sing-actions .pill-btn{min-height:40px;font-size:14.5px}
+.song-menu .menu-item{min-height:48px}
+.menu-icons .icon-btn{width:44px;height:40px}
+@media(max-width:599px){
+  .np-tab{height:32px;font-size:13.5px;padding:0 13px}
+  .np-row{min-height:60px}
+}
+
+/* 影片對照修正：Aeri 底部/伴唱卡不是紅色 */
+.sing-capsule.on{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sing-big.on{background:rgba(255,255,255,.22)}
+.sing-msg{color:rgba(255,255,255,.72)}
+.volume{accent-color:#e8e8e8}
+.sing-popover{width:min(340px,calc(100vw - 24px));padding:16px 18px}
+.lyric-line.active .ch{transition:color .08s linear}
+
+/* 逐字歌詞穩定版：CSS 連續填白，--prog 由 rAF 直寫 DOM */
+.lyric-line{--prog:0}
+.lyric-line p{font-size:calc(var(--lyric-size,24px) * 1.55)}
+@media(max-width:599px){.lyric-line p{font-size:calc(var(--lyric-size,24px) * 1.12)}}
+.lyric-line .ch{
+  --f:clamp(0,calc((var(--prog) * var(--n) - var(--i)) * 1.6),1);
+  color:color-mix(in srgb,#fff calc(34% + var(--f) * 66%),transparent);
+  transition:none;will-change:color}
+.lyric-line.past .ch{color:rgba(255,255,255,.55)}
+.lyric-line.near .ch{color:rgba(255,255,255,.52)}
+.lyric-line.active .lyric-pinyin{transition:background .3s,color .3s}
+.np-lyrics{scroll-behavior:auto;overscroll-behavior:contain}
+.np-video{width:min(520px,38vw);aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+@media(max-width:599px){.np-video{width:min(340px,86vw)}}
+/* 設定真功能控制項 */
+.switch{width:52px;height:32px;border-radius:999px;background:rgba(255,255,255,.18);
+  position:relative;flex:none;transition:background .2s}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:#fff;transition:transform .2s}
+.switch.on{background:var(--accent)}
+.switch.on i{transform:translateX(20px)}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid transparent;flex:none}
+.swatch.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.set-card .setting-row{display:flex;justify-content:space-between;align-items:center;
+  gap:14px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.set-card .pill-btn{margin:8px 8px 8px 0}
+.set-name{max-width:220px}
+.file-label{display:inline-flex;align-items:center;cursor:pointer}
+.app.density-compact .track-row{padding-top:5px;padding-bottom:5px}
+.app.density-compact .nav-item{padding-top:7px;padding-bottom:7px}
+.app.density-compact .content{padding-top:4px}
+.app.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.app.mini-bar{grid-template-rows:minmax(0,1fr) 60px}
+.app.mini-bar .player-bar{height:60px}
+.app.mini-bar .bar-meta small{display:none}
+:fullscreen .now-playing{inset:0}
+
+/* 手機 Encore：最大化按鍵不可被播放列精簡規則隱藏 */
+@media(max-width:760px){
+  .bar-extra>.expand-btn{display:inline-flex!important;width:38px;height:38px}
+  .set-card .setting-row input[type=range]{flex:1 1 150px;min-width:130px}
+  .set-card .chip{min-height:40px;padding:0 13px;font-size:14px}
+  .settings-right{padding:16px 16px 32px}
+  .np-head .expand-btn{flex:none}
+}
+
+/* Aeri/Encore 設定補齊 */
+.track-row.dimmed{opacity:.45}
+.app.accent-controls .bar-btn.play,.app.accent-controls .pill-btn.primary{background:var(--accent)}
+.app.seek-knob .progress-fill::after{content:'';position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateY(-50%)}
+.progress-fill{position:relative}
+.app.centered-search .search-box{margin:0 auto}
+.app.animated-bg .content{background:linear-gradient(120deg,transparent,rgba(255,255,255,.04),transparent);background-size:200% 200%;animation:bgmove calc(12s / var(--anim-speed,1)) ease infinite}
+@keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.app.no-frost .settings-modal,.app.no-frost .player-bar{backdrop-filter:none}
+.app.pulse-music .player-bar{animation:pulsebar calc(1s / var(--anim-speed,1)) ease-in-out infinite alternate}
+@keyframes pulsebar{from{box-shadow:0 -2px 12px rgba(0,0,0,.2)}to{box-shadow:0 -2px 22px var(--accent)}}
+.app.dim-covers .cover{filter:brightness(.82)}
+.app.animated-covers .cover{transition:transform 6s ease}
+.app.animated-covers .track-row:hover .cover,.app.animated-covers .card:hover .cover{transform:scale(1.06)}
+.app.mini-autohide .player-bar .bar-extra{opacity:.25;transition:opacity .3s}
+.app.mini-autohide .player-bar:hover .bar-extra{opacity:1}
+.app.ambient .np-cover img{box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 90px var(--accent)}
+.content{filter:brightness(var(--bg-bright,1))}
+
+/* 歌詞逐字流暢填白（照 Aeri）：每字內部漸層掃過，非整字跳色 */
+.lyric-line .ch{
+  --f:clamp(0,calc(var(--prog) * var(--n) - var(--i)),1);
+  background:linear-gradient(90deg,#fff calc(var(--f) * 100%),rgba(255,255,255,.38) calc(var(--f) * 100%));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:none;
+}
+.lyric-line.past .ch{background:none;color:rgba(255,255,255,.5)}
+.lyric-line.near .ch{background:none;color:rgba(255,255,255,.55)}
+.lyric-line:not(.active):not(.past):not(.near) .ch{background:none;color:rgba(255,255,255,.34)}
+.lyric-line{opacity:.92;transform-origin:left center;transition:opacity .45s ease}
+.lyric-line.active{opacity:1}
+.lyric-line.active .lyric-pinyin{
+  background:linear-gradient(90deg,rgba(255,255,255,.30) calc(var(--prog) * 100%),rgba(255,255,255,.14) calc(var(--prog) * 100%));
+  color:#fff;transition:none}
+.np-lyrics{scroll-behavior:auto;overscroll-behavior:contain}
+
+/* 主題強生效：背景/面板/播放列/選中態全跟主題與強調色 */
+body{background:var(--bg)}
+.sidebar,.settings-side{background:var(--panel)}
+.chip.on,.nav-item.on,.tab-item.on,.mood-chip.on,.filter-chip.on{background:var(--accent-soft,rgba(255,78,69,.2))!important;color:var(--text);border-color:var(--accent)}
+.pill-btn.primary,.sing-capsule.on,.sing-big.on{background:var(--accent)!important;color:#fff}
+.swatch.on{outline:3px solid var(--accent);outline-offset:2px}
+.progress-fill,.seek-fill{background:var(--accent)!important}
+input[type=range]{accent-color:var(--accent)}
+/* Aeri 多種播放樣式 */
+.app.player-compact{grid-template-rows:minmax(0,1fr) 64px}
+.app.player-compact .player-bar{height:64px;padding-top:4px;padding-bottom:4px}
+.app.player-compact .bar-cover{width:44px;height:44px}
+.app.player-mini{grid-template-rows:minmax(0,1fr) 52px}
+.app.player-mini .player-bar{height:52px}
+.app.player-mini .bar-meta small,.app.player-mini .bar-extra{display:none}
+.app.player-mini .bar-cover{width:38px;height:38px}
+.app.player-floating{grid-template-rows:minmax(0,1fr) 96px}
+.app.player-floating .player-bar{margin:0 18px 12px;border-radius:22px;border:1px solid var(--panel2);box-shadow:0 18px 50px rgba(0,0,0,.55);height:84px}
+.app.player-immersive .player-bar{background:linear-gradient(90deg,var(--accent-soft),var(--bar));border-top:2px solid var(--accent)}
+.app.player-immersive .bar-cover{width:64px;height:64px;border-radius:12px;box-shadow:0 8px 30px var(--accent-soft)}
+@media(max-width:599px){
+ .app.player-floating .player-bar{margin:0 10px 8px;border-radius:18px}
+ .app.player-compact .player-bar,.app.player-mini .player-bar{height:auto}
+}
+
+/* 按鈕按下閃爍方框修復：拿掉瀏覽器預設 focus outline（滑鼠/觸控），
+   鍵盤 focus-visible 只留跟著圓角走的柔和光暈，不閃方框 */
+*{-webkit-tap-highlight-color:transparent}
+button:focus,a:focus,[tabindex]:focus,input:focus,select:focus{outline:none!important}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:none!important;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent-soft,rgba(255,78,69,.35))}
+.swatch.on{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--accent)}
+.logo-dot{background:none;border-radius:9px;overflow:hidden}
+.logo-dot svg{display:block}
+
+/* 主題整體樣式（照 Aeri/Encore：不只變色，形狀/字體/間距/質感全變） */
+.app{--r-card:12px;--r-chip:13px;--r-cover:10px;--r-panel:16px;--blur:18px;--theme-font:Inter,system-ui,"Noto Sans TC",sans-serif}
+body{font-family:var(--theme-font,Inter,system-ui,"Noto Sans TC",sans-serif)}
+.card,.qp-row,.track-row,.set-card,.sing-popover,.menu-card{border-radius:var(--r-card)}
+.chip,.mood-chip,.filter-chip{border-radius:var(--r-chip)}
+.cover,.card img,.bar-cover,.np-cover img{border-radius:var(--r-cover)}
+.sidebar,.player-bar,.settings-modal{backdrop-filter:blur(var(--blur)) saturate(1.25)}
+/* Aeri 玻璃：冷灰玻璃、細邊、緊湊 */
+.app.theme-aeri{--r-card:10px;--r-chip:12px;--r-cover:8px;--blur:20px}
+.app.theme-aeri .sidebar{border-right:1px solid rgba(255,255,255,.06)}
+.app.theme-aeri .chip{border:1px solid rgba(255,255,255,.08)}
+/* Encore 暖棕：暖棕毛玻璃、大圓角、膠囊分頁、圓潤字 */
+.app.theme-encore{--r-card:18px;--r-chip:999px;--r-cover:14px;--blur:26px;
+  --theme-font:"Noto Sans TC","PingFang TC",system-ui,sans-serif;letter-spacing:.01em}
+.app.theme-encore .sidebar,.app.theme-encore .player-bar{background:linear-gradient(160deg,rgba(72,48,28,.55),rgba(24,16,11,.92))}
+.app.theme-encore .nav-item,.app.theme-encore .tab-item{border-radius:999px}
+.app.theme-encore .nav-item.on,.app.theme-encore .tab-item.on{background:rgba(240,163,94,.22)}
+.app.theme-encore .search-input{border-radius:999px;background:rgba(255,226,190,.12)}
+.app.theme-encore h1.page-title,.app.theme-encore .shelf-title{font-weight:800;letter-spacing:.02em}
+.app.theme-encore .card{box-shadow:0 14px 34px rgba(0,0,0,.35)}
+/* Classic 銳利：小圓角、實邊框、方封面、大寫眉標 */
+.app.theme-classic{--r-card:4px;--r-chip:4px;--r-cover:3px;--blur:6px}
+.app.theme-classic .sidebar{border-right:2px solid rgba(255,70,60,.35);backdrop-filter:none}
+.app.theme-classic .chip,.app.theme-classic .pill-btn{border-radius:4px;border:1px solid rgba(255,255,255,.22)}
+.app.theme-classic .eyebrow{letter-spacing:.3em;font-weight:700}
+.app.theme-classic .player-bar{border-top:2px solid var(--accent)}
+/* 深藍霓虹：發光邊、等寬數字感、青色光暈 */
+.app.theme-midnight{--r-card:16px;--r-chip:999px;--r-cover:12px;--blur:22px}
+.app.theme-midnight .sidebar{box-shadow:inset -1px 0 0 rgba(0,212,255,.25)}
+.app.theme-midnight .card:hover,.app.theme-midnight .track-row:hover{box-shadow:0 0 0 1px rgba(0,212,255,.45),0 10px 34px rgba(0,120,255,.25)}
+.app.theme-midnight .search-input{box-shadow:inset 0 0 0 1px rgba(0,212,255,.35)}
+.app.theme-midnight .player-bar{box-shadow:0 -6px 34px rgba(0,140,255,.28)}
+/* 深綠圓潤：超大圓角、柔影、寬鬆間距 */
+.app.theme-forest{--r-card:22px;--r-chip:999px;--r-cover:18px;--blur:24px}
+.app.theme-forest .nav-item{border-radius:16px;padding-top:13px;padding-bottom:13px}
+.app.theme-forest .card{box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.app.theme-forest .chip{min-height:48px}
+/* 深紫夢幻：漸層面板、大圓角、紫光暈 */
+.app.theme-plum{--r-card:20px;--r-chip:999px;--r-cover:16px;--blur:28px}
+.app.theme-plum .sidebar,.app.theme-plum .settings-side{background:linear-gradient(170deg,rgba(120,60,200,.28),rgba(20,6,36,.92))}
+.app.theme-plum .card:hover{box-shadow:0 14px 44px rgba(160,90,255,.35)}
+.app.theme-plum .player-bar{background:linear-gradient(90deg,rgba(90,40,160,.45),rgba(24,6,42,.95))}
+
+/* Better Lyrics 社群主題預覽卡 + 模式/強調色 */
+.app{background:var(--bg-grad,var(--bg));color:var(--text)}
+.now-playing{background:var(--bg-grad,var(--bg))}
+.player-bar{background:var(--bar)}
+.lyric-line .ch{background:linear-gradient(90deg,var(--lyric,#fff) calc(var(--f) * 100%),var(--lyric-dim,rgba(255,255,255,.34)) calc(var(--f) * 100%));-webkit-background-clip:text;background-clip:text}
+.lyric-line.past .ch,.lyric-line.near .ch,.lyric-line:not(.active):not(.past):not(.near) .ch{color:var(--lyric-dim,rgba(255,255,255,.4))}
+.np-cover img{box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 60px var(--accent-soft,transparent)}
+.theme-sec{margin:18px 0 10px;font-weight:700;color:var(--text)}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.theme-card{text-align:left;padding:0;border-radius:18px;overflow:hidden;background:var(--panel);
+  border:2px solid transparent;transition:transform .15s,border-color .15s}
+.theme-card:hover{transform:translateY(-2px)}
+.theme-card.on{border-color:var(--accent);box-shadow:0 10px 34px var(--accent-soft,transparent)}
+.theme-preview{display:flex;gap:12px;align-items:center;height:132px;padding:16px 16px 34px;position:relative;overflow:hidden}
+.tp-cover{width:64px;height:64px;border-radius:12px;flex:none;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.tp-lyrics{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:13px;line-height:1.35}
+.tp-lyrics i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-lyrics b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-bar{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.tp-dot{width:14px;height:14px;border-radius:4px;flex:none}
+.tp-line{height:4px;flex:1;border-radius:2px;opacity:.9}
+.tp-play{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;flex:none}
+.theme-meta{display:flex;flex-direction:column;gap:2px;padding:12px 14px;color:var(--text)}
+.theme-meta small{color:var(--dim)}
+html[data-mode="light"] .chip,html[data-mode="light"] .pill-btn{background:rgba(20,16,28,.07)}
+html[data-mode="light"] .search-input{background:rgba(20,16,28,.07)}
+html[data-mode="light"] .lyric-line.active .lyric-pinyin{background:rgba(20,16,28,.10);color:var(--text)}
+@media(max-width:599px){.theme-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.theme-preview{height:112px;padding:12px 12px 32px}.tp-cover{width:48px;height:48px}}
+
+/* 播放後下方播放列永遠存在：NP/設定/全螢幕都不得蓋住 */
+.player-bar{position:relative;z-index:90!important;visibility:visible!important;opacity:1!important}
+.now-playing{inset:0 0 86px 0!important;z-index:45}
+:fullscreen .now-playing{inset:0 0 86px 0!important}
+@media(max-width:599px){.now-playing{inset:0 0 calc(58px + 58px + env(safe-area-inset-bottom)) 0!important}.np-controls{display:none!important}}
+@media(min-width:600px) and (max-width:1100px){.now-playing{inset:0 0 86px 0!important}}
+
+/* 主題頁照 Aeri 桌面/Encore 手機截圖 */
+.theme-top-card{background:var(--panel);border-radius:18px;padding:6px 22px;margin-bottom:26px}
+.theme-top-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--panel2)}
+.theme-top-row:last-child{border-bottom:0}
+.theme-top-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.theme-top-text b{font-size:17px}.theme-top-text small{color:var(--dim);font-size:14px;line-height:1.55}
+.theme-select{flex:none;min-width:190px;height:48px;border-radius:12px;border:0;padding:0 42px 0 18px;
+  background:var(--panel2);color:var(--text);font-size:16px;cursor:pointer}
+.theme-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 8px}
+.theme-head h3{font-size:22px;margin:0}.theme-head span{color:var(--dim);font-weight:700}
+.theme-desc{line-height:1.65;margin:0 0 18px}
+.theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.theme-item{display:flex;flex-direction:column;min-width:0}
+.theme-card{border-radius:14px;border:2px solid transparent;background:none;width:100%}
+.theme-card.on{border-color:#fff;box-shadow:none}
+.theme-preview{height:150px;border-radius:12px}
+.tp-circles i{position:absolute;border-radius:50%;opacity:.55}
+.tp-circles i:first-child{width:130px;height:130px;left:18px;top:14px;background:#8a6a4a}
+.tp-circles i:last-child{width:110px;height:110px;right:22px;top:34px;background:#4b3573}
+.tp-cover{position:relative;z-index:1}.tp-lyrics{position:relative;z-index:1}
+.tp-check{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;
+  background:#fff;color:#111;display:grid;place-items:center;font-weight:800}
+.theme-meta{padding:10px 2px 0}.theme-meta b{font-size:16px}
+/* Apple/Better/Burn 整包形狀 */
+.app.theme-apple{--r-card:14px;--r-chip:999px;--r-cover:10px;--blur:30px}
+.app.theme-apple .sidebar,.app.theme-apple .player-bar{background:rgba(22,22,24,.72)}
+.app.theme-apple .np-lyrics{font-weight:800;letter-spacing:-.01em}
+.app.theme-better{--r-card:6px;--r-chip:6px;--r-cover:4px;--blur:8px}
+.app.theme-better .player-bar{border-top:3px solid var(--accent)}
+.app.theme-burn{--r-card:10px;--r-chip:999px;--r-cover:8px;--blur:16px;filter:saturate(.82)}
+.app.theme-burn .card img,.app.theme-burn .bar-cover{filter:grayscale(.45)}
+@media(max-width:1100px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){
+ .theme-top-card{padding:2px 18px;border-radius:16px}
+ .theme-top-row{gap:14px;padding:16px 0}.theme-select{min-width:150px;height:46px}
+ .theme-grid{grid-template-columns:minmax(0,1fr)}
+ .theme-preview{height:170px}.tp-cover{width:64px;height:64px}
+}
+
+.install-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));z-index:120;
+ display:flex;align-items:center;gap:12px;max-width:min(520px,calc(100vw - 24px));padding:12px 14px;border-radius:18px;
+ background:var(--bar);color:var(--text);border:1px solid var(--panel2);box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(20px)}
+.install-banner img{width:44px;height:44px;border-radius:11px;flex:none}
+.install-banner span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.install-banner small{color:var(--dim)}
+@media(max-width:599px){.install-banner{bottom:calc(132px + env(safe-area-inset-bottom))}}
+
+/* ===== iPhone Safari 跑版修復（2026-12-26）=====
+   舊 iOS 不支援 dvh/overflow:clip/color-mix 時整條宣告失效會塌版，
+   一律先給 fallback 再給新值；安全區（瀏海/Home 條/橫向）全補。 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{position:relative}
+.app{height:100vh;height:100svh;height:100dvh;max-width:100%}
+.content,.np-lyrics,.np-list,.settings-left,.settings-right,.shelf,.artist-row{
+  -webkit-overflow-scrolling:touch}
+.sidebar,.player-bar,.sing-popover,.install-banner,.settings-modal,.app-bg,.np-bg{
+  -webkit-backdrop-filter:blur(var(--blur,18px)) saturate(1.25)}
+select{-webkit-appearance:none;appearance:none}
+input[type=text],input[type=password],input:not([type]),select{font-size:16px}
+.cover{display:block}
+.sing-popover{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px)}
+/* 逐字歌詞 color-mix fallback（iOS<16.2） */
+.lyric-line .ch{color:rgba(255,255,255,.38)}
+.lyric-line.active .ch.sung{color:#fff}
+@media(max-width:599px){
+  /* 瀏海與左右安全區：頂欄/內容/播放列/分頁列都不被切 */
+  .topbar{padding-top:calc(12px + env(safe-area-inset-top));
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right))}
+  .content{padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right))}
+  .bar-inner{padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(8px,env(safe-area-inset-right))}
+  .tab-bar{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .np-head{padding-top:calc(10px + env(safe-area-inset-top));
+    padding-left:max(10px,env(safe-area-inset-left));
+    padding-right:max(10px,env(safe-area-inset-right))}
+  .np-body{padding-left:max(18px,env(safe-area-inset-left));
+    padding-right:max(18px,env(safe-area-inset-right))}
+  .settings-left,.settings-right{padding-top:calc(18px + env(safe-area-inset-top));
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right))}
+  /* 固定層寬度用 % 不用 vw，避免 Safari 捲軸/工具列造成溢出 */
+  .sing-popover,.song-menu{max-width:calc(100% - 16px)}
+  .toast{max-width:calc(100% - 24px);white-space:normal}
+  .install-banner{width:calc(100% - 24px);max-width:520px}
+  .install-banner .pill-btn{flex:none;padding:10px 14px}
+  .np-seek-wrap{width:100%}
+  /* 設定列/主題列窄螢幕改直向，不擠壓跑版 */
+  .theme-top-row{flex-direction:column;align-items:stretch;gap:10px}
+  .theme-select{width:100%;min-width:0}
+  .setting-row{flex-wrap:wrap}
+  .set-name{max-width:100%}
+  .model-btns{grid-template-columns:minmax(0,1fr)}
+  .sing-row input[type=range]{width:min(170px,46vw)}
+  .card{width:min(43vw,196px)}
+  .collection-cover{width:min(230px,62vw)}
+  .np-left .cover,.np-left .cover-ph{width:min(300px,74vw)}
+}
+/* 小 iPhone（≤380，如 SE/mini）：播放列縮鍵，歌名不被擠掉 */
+@media(max-width:380px){
+  .bar-inner{gap:6px}
+  .bar-left{gap:8px}
+  .bar-left .cover,.bar-left .cover-ph{width:40px;height:40px}
+  .bar-btn{width:38px}
+  .sing-capsule{width:56px;font-size:14px}
+  .bar-extra>.expand-btn{width:34px!important}
+  .tab-capsule{width:46px}
+  .chip{padding:0 13px}
+}
+
+/* ===== 2026-12-26 iPhone 修復：白底按鈕/閃爍/下拉刷新 =====
+   淺色主題播放列白底，原 .bar-btn/.sing-capsule 白字看不見；
+   一律改跟主題文字色，膠囊底改 panel2。 */
+.bar-btn{color:var(--text)}
+.bar-btn.active{color:var(--accent)}
+.sing-capsule{background:var(--panel2);color:var(--text)}
+.sing-capsule.on{background:var(--accent);color:#fff}
+.sing-big{background:var(--panel2);color:var(--text)}
+.sing-big.on{background:var(--accent);color:#fff}
+.tp-btn{color:var(--text)}
+.tp-btn.active{color:var(--accent)}
+.player-bar .icon-btn{color:var(--dim)}
+.player-bar .icon-btn:hover{color:var(--text)}
+.progress-track{background:var(--panel2)}
+/* 閃爍：全螢幕模糊層不再疊 backdrop-filter（iOS 重繪閃爍），
+   content 不再整層 filter，進度線配合 1 秒節流平滑推進 */
+.app-bg,.np-bg{-webkit-backdrop-filter:none;backdrop-filter:none;will-change:auto}
+.content{filter:none;overscroll-behavior-y:contain}
+.progress-fill{transition:width 1s linear}
+.app.animated-bg .content{animation:none}
+@media(max-width:599px){
+  /* 手機毛玻璃成本高且易閃：播放列/側欄改不透明主題底 */
+  .player-bar,.sidebar,.tab-bar{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .app-bg{opacity:.18;filter:blur(60px) saturate(1.25)}
+}
+/* PWA 下拉重新整理指示 */
+.ptr-indicator{display:flex;align-items:center;justify-content:center;
+  overflow:hidden;color:var(--dim);font-size:13.5px;font-weight:600;
+  transition:height .18s ease}
+.ptr-spin::before{content:'';display:inline-block;width:14px;height:14px;
+  margin-right:8px;vertical-align:-2px;border-radius:50%;
+  border:2px solid var(--panel2);border-top-color:var(--accent);
+  animation:ptrspin .7s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+/* 歌詞入口：手機播放列常駐歌詞鈕（原本只有桌面 mic 圖示，手機點不到） */
+.lyrics-capsule{height:34px;padding:0 13px;border-radius:17px;flex:none;
+  background:var(--panel2);color:var(--text);font-size:14.5px;font-weight:600;white-space:nowrap}
+@media(max-width:599px){
+  .bar-extra>.lyrics-capsule{display:inline-flex!important;align-items:center}
+  /* NP 手機封面縮小，歌詞直接進畫面不用先捲 */
+  .np-left .cover,.np-left .cover-ph{width:min(190px,48vw,26dvh)}
+  .np-left h1{font-size:19px;margin-top:10px}
+  .np-body{gap:2px}
+  .np-right{min-height:0;flex:1}
+}
+@media(max-width:380px){.lyrics-capsule{padding:0 10px;font-size:13.5px}}
+/* 淺色主題 NP 分頁鈕跟主題色，不再深底白字突兀/看不清 */
+html[data-mode="light"] .np-tab{background:var(--panel2);color:var(--text);border-color:transparent}
+html[data-mode="light"] .np-tab.on{background:var(--accent);color:#fff}
+html[data-mode="light"] .np-codec{background:var(--panel2);color:var(--dim)}
+/* ===== 通用所有平台不跑版護欄（手機/平板/iPad/桌面/橫向） ===== */
+html,body,#root{width:100%;max-width:100%;height:100%}
+.app{width:100%;max-width:100%}
+img,video,iframe{max-width:100%}
+.main-col,.content,.page,.section,.settings-right,.np-body,.np-right{min-width:0}
+.bar-inner{overflow:hidden;max-width:100%}
+.bar-left{min-width:0;overflow:hidden}
+.bar-meta{min-width:0;flex:1}
+.bar-meta b,.bar-meta small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-transport,.bar-extra{flex:none;min-width:0}
+.np-head{min-width:0}.np-topbar{min-width:0}
+.sing-popover,.song-menu,.toast,.install-banner{max-width:calc(100% - 16px)}
+@media(max-width:1100px){
+  /* 平板/小桌面播放列右群先收時間與音量，歌名與按鈕不擠壓 */
+  .bar-time,.bar-extra .volume,.bar-vol-icon{display:none!important}
+}
+@media(max-width:599px){
+  .bar-inner{gap:6px}
+  .bar-btn{width:40px}
+  .sing-capsule{width:60px}
+  .bar-extra{gap:5px}
+  .bar-left .cover,.bar-left .cover-ph{width:44px;height:44px}
+}
+@media(max-width:380px){
+  .bar-btn{width:36px}
+  .sing-capsule{width:54px;font-size:13.5px}
+  .bar-left .cover,.bar-left .cover-ph{width:38px;height:38px}
+  .bar-extra>.expand-btn{width:32px!important}
+}
+/* 橫向手機（矮螢幕）：NP/內容可捲，播放列與分頁列不蓋內容 */
+@media(max-height:500px) and (max-width:950px){
+  .np-body{overflow-y:auto}
+  .np-left .cover,.np-left .cover-ph{width:min(160px,34dvh)}
+  .content{padding-top:2px}
+}
+
+/* 設定頁全分類/主題/語言對齊原版（2026-12-26） */
+.set-sec{font-size:15px;font-weight:700;color:var(--dim);margin:22px 0 10px}
+.set-sec:first-child{margin-top:2px}
+.settings-clear{position:absolute;right:10px;width:28px;height:28px;border-radius:50%;border:0;
+  background:var(--panel2);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.set-no-match{text-align:center;padding:72px 0;font-weight:600}
+.set-result{border-radius:12px}
+.lang-row{padding:14px 2px}
+.theme-remove{align-self:flex-start;margin-top:8px}
+.q-badge{margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.04em;vertical-align:2px;
+  padding:2px 6px;border-radius:6px;background:var(--accent-soft,rgba(255,255,255,.14));color:var(--accent)}
+.app.hide-covers .cover,.app.hide-covers .bar-cover,.app.hide-covers .np-cover img{visibility:hidden}
+.app.hide-covers .app-bg{display:none}
+.app.artist-column .track-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.45fr);align-items:center;gap:16px}
+.app.artist-column .track-meta small{margin-top:0}
+.app.visualizer .player-bar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 7px);
+  transform-origin:bottom;animation:viz .45s ease-in-out infinite alternate}
+@keyframes viz{from{transform:scaleY(.35);opacity:.5}to{transform:scaleY(2.6);opacity:1}}
+.app.animated-bg .content{animation-duration:calc(12s / (var(--anim-speed,1) * var(--bg-speed,1)))}
+html[dir="rtl"] .settings-modal{direction:rtl}
+
+/* ===== 2026-12-26 版型對齊原碼（Aeri 桌面 / Encore 手機，預設主題 aeri=ytm-rs）
+   來源：aeri/src/ui/{shell,pages,widgets,nowplaying}.rs、preset.rs 預設值、
+   encore/src/ui/{shell,mod}.rs phone()。只覆寫版型/尺寸/字體，不動功能。
+   刻意保留的 web 偏差：手機播放列含伴唱/歌詞膠囊（原碼無），故高 64 非 86；
+   手機 NP 封面縮小讓歌詞入畫面；搜尋輸入框手機 16px 防 iOS 聚焦放大。 */
+.app{font-size:14px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:uppercase;margin-bottom:0}
+h1.page-title{font-size:34px;font-weight:700;line-height:1.2;margin:14px 0 12px}
+.chips{gap:10px;margin:0 0 12px}
+.chip{min-height:34px;height:34px;padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:600}
+.pill-btn{min-height:38px;height:38px;padding:0 18px;border-radius:19px;font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:8px}
+.icon-btn{width:36px;height:36px}
+.section{margin:0}
+.section-head{align-items:center;margin:26px 0 12px}
+.section-head h2,h2{font-size:24px;font-weight:700;letter-spacing:0}
+.shelf{gap:18px;padding-bottom:0}
+.card{width:180px;height:238px;overflow:hidden;padding:0;border-radius:8px}
+.card:hover{background:none}
+.card-cover{width:180px;height:180px;margin-bottom:10px}
+.card-cover .cover,.card-cover .cover-ph{width:180px;height:180px;border-radius:8px}
+.card-play{left:auto;top:auto;right:8px;bottom:8px;width:44px;height:44px;background:rgba(0,0,0,.62)}
+.card-play svg{width:18px;height:18px}
+.card b{font-size:14.5px;line-height:1.35;white-space:normal;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card small{font-size:13px;line-height:1.35;margin-top:3px;white-space:normal;display:-webkit-box;
+  -webkit-line-clamp:1;-webkit-box-orient:vertical}
+.card-dots{width:30px;height:30px;flex:none}
+.card-dots svg{width:18px;height:18px}
+.shelf-arrows .icon-btn{width:34px;height:34px}
+.shelf-arrows svg{width:18px;height:18px}
+.track-row{min-height:56px;height:56px;padding:0 5px 0 10px;gap:14px;border-radius:8px}
+.track-row .cover,.track-row .cover-ph{width:40px;height:40px;border-radius:5px}
+.track-meta b{font-size:14.5px;font-weight:600;line-height:1.3}
+.track-meta small{font-size:13px;margin-top:1px;line-height:1.3}
+.track-dur{font-size:13px;min-width:0;margin-right:11px}
+.track-row .dots{width:30px;height:30px}
+.track-row .dots svg{width:18px;height:18px}
+.rank{width:24px;font-size:14px;font-weight:400;margin-right:-2px}
+.track-row:has(.rank) .cover,.track-row:has(.rank) .cover-ph{display:none}
+.mood-wall{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:14px}
+.mood-tile{height:48px;border-radius:7px;font-size:14.5px;font-weight:600;padding:0 12px 0 20px;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;overflow:hidden;
+  white-space:nowrap;text-overflow:ellipsis}
+.mood-0{box-shadow:inset 6px 0 #b45309}.mood-1{box-shadow:inset 6px 0 #0f766e}
+.mood-2{box-shadow:inset 6px 0 #be185d}.mood-3{box-shadow:inset 6px 0 #1d4ed8}
+.mood-4{box-shadow:inset 6px 0 #6d28d9}.mood-5{box-shadow:inset 6px 0 #15803d}
+.collection-head{gap:26px;align-items:flex-start;margin:18px 0 8px}
+.collection-cover{width:232px;height:232px;border-radius:10px}
+.collection-meta{padding-top:24px;max-width:760px}
+.collection-meta h1{font-size:40px;font-weight:700;line-height:1.15;margin:2px 0 4px}
+.search-title{font-size:24px;font-weight:700;margin:14px 0 8px}
+.search-filters{gap:10px;margin:0 0 8px}
+.search-section-title{font-size:24px;font-weight:700;margin:0 0 8px}
+.search-grid{grid-template-columns:420px minmax(0,1fr);gap:24px}
+.top-card{position:relative;background:rgba(255,255,255,.07);border-radius:14px;
+  padding:20px;height:236px}
+.top-cover{width:110px;height:110px;margin-bottom:16px}
+.top-cover .cover,.top-cover .cover-ph{width:110px;height:110px;border-radius:8px}
+.top-play{right:18px;bottom:18px;width:52px;height:52px}
+.top-title{font-size:26px;font-weight:700;margin-bottom:4px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.search-songs-head{justify-content:flex-start;gap:8px;min-height:38px}
+.artist-row{gap:18px}
+.artist-card{width:180px;text-align:left}
+.artist-avatar{width:180px;height:180px;margin-bottom:10px}
+.artist-card b{font-size:14.5px;font-weight:600}
+.artist-card small{font-size:13px}
+@media(max-width:1047px){.search-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .top-card{max-width:420px}}
+
+/* 桌面/平板外框：側欄 236（rail 76）、內容左 28 右 20、頂欄搜尋 560x42 r21 */
+@media(min-width:600px){
+  .app{grid-template-rows:minmax(0,1fr) 86px}
+  .sidebar{padding:16px 14px;gap:0}
+  .brand{padding:0;gap:8px;min-height:32px}
+  .brand-menu{width:40px;height:32px;flex:none;margin-left:-10px}
+  .brand-menu svg{width:18px;height:18px}
+  .logo-dot{width:32px;height:32px;border-radius:8px}
+  .logo-dot svg{width:32px;height:32px}
+  .brand b{font-size:22px;font-weight:700}
+  .side-nav{margin-top:22px;gap:0}
+  .nav-item{height:42px;padding:0 8px 0 14px;gap:15px;border-radius:11px;font-size:15px}
+  .nav-icon svg{width:19px;height:19px}
+  .side-login{margin-top:14px;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+  .side-login p{font-size:14px;line-height:1.45;margin:0 0 8px}
+  .login-pill{min-height:38px;height:38px;padding:0 18px;font-size:14px;font-weight:600}
+  .side-note{display:none}
+  .side-settings{margin-top:auto}
+  .topbar{padding:14px max(20px,env(safe-area-inset-right)) 6px 28px;gap:4px}
+  .top-nav{gap:4px}
+  .top-nav .icon-btn{width:36px;height:36px}
+  .top-nav svg{width:20px;height:20px}
+  .search-wrap{max-width:560px;margin-left:8px}
+  .search-input{height:42px;border-radius:21px;padding:0 46px 0 42px;font-size:15px}
+  .search-icon{left:14px}
+  .search-icon svg{width:17px;height:17px}
+  .search-headphones{right:10px;width:30px;height:30px;padding:0;justify-content:center}
+  .search-headphones svg{width:16px;height:16px}
+  .avatar{width:36px;height:36px;margin-left:auto}
+  .avatar svg{width:18px;height:18px}
+  .status-line{margin:2px 20px 0 28px}
+  .content{padding:0 max(20px,env(safe-area-inset-right)) 40px 28px}
+  .home-chips{margin-top:6px}
+  .qp-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));column-gap:16px}
+  .qp-row{min-height:56px;height:56px;padding:0 5px 0 10px;gap:14px;border-radius:8px}
+  .qp-row .cover,.qp-row .cover-ph{width:40px;height:40px;border-radius:5px}
+  .qp-row .dots{width:30px;height:30px}
+  /* 播放列 86：封面 60、transport 中心距 ±64/±124、播放圓 46、右群步距 40 */
+  .progress-track{height:3px}
+  .progress-fill{background:var(--accent)}
+  .bar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:12px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .bar-left{gap:14px}
+  .bar-left .cover,.bar-left .cover-ph{width:60px;height:60px;border-radius:6px}
+  .bar-meta b{font-size:15px}
+  .bar-meta small{font-size:13.5px}
+  .bar-like{margin-left:2px}
+  .bar-like .icon-btn{width:36px;height:36px}
+  .bar-like svg{width:19px;height:19px}
+  .bar-transport{gap:22px;justify-content:center}
+  .bar-btn{width:38px;height:38px;color:var(--dim)}
+  .bar-btn svg{width:22px;height:22px}
+  .bar-btn.desk-only{width:34px}
+  .bar-btn.desk-only svg{width:18px;height:18px}
+  .bar-transport .bar-btn:first-child{margin-right:2px}
+  .bar-transport .bar-btn:last-child{margin-left:2px}
+  .bar-btn.play{width:46px;height:46px}
+  .bar-btn.play svg{width:19px;height:19px}
+  .bar-extra{justify-self:end;gap:6px}
+  .bar-time{font-size:13px;margin-right:4px}
+  .volume{width:90px}
+  .bar-extra .icon-btn{width:34px;height:34px}
+  .bar-extra .icon-btn svg{width:18px;height:18px}
+  .sing-capsule,.lyrics-capsule{height:34px;border-radius:17px;font-size:14px}
+  /* NP：邊距 32/20、表頭 44、封面欄 42%、間距 28、標題 28/17、歌詞 48 上限 */
+  .now-playing{inset:0 0 86px 0!important}
+  .np-head{min-height:44px;padding:20px max(32px,env(safe-area-inset-right)) 0
+    max(32px,env(safe-area-inset-left));gap:8px}
+  .np-close{width:38px;height:38px}
+  .np-close svg{width:22px;height:22px}
+  .np-tab,.np-codec{height:34px;border-radius:10px;font-size:13.5px;padding:0 14px}
+  .np-body{grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:stretch;
+    padding:12px max(32px,env(safe-area-inset-right)) 20px max(32px,env(safe-area-inset-left))}
+  .np-left{justify-content:center;min-width:0}
+  .np-left .cover,.np-left .cover-ph{
+    width:min(calc(34.44vw - 22px),calc(100vh - 348px),calc(100dvh - 348px));
+    min-width:160px;border-radius:12px}
+  .np-left h1{font-size:28px;font-weight:700;margin:22px 0 4px;line-height:1.25}
+  .np-artist{font-size:17px}
+  .np-lyrics{padding:24vh 0 28vh}
+  .lyric-line{margin-bottom:30px}
+  .lyric-line p{font-size:calc(var(--lyric-size,24px) * 2);line-height:1.333}
+  .np-row{min-height:56px;height:56px;padding:0 5px 0 10px;gap:14px;border-radius:8px}
+  .np-row-cover .cover,.np-row-cover .cover-ph{width:40px;height:40px;border-radius:5px}
+  .np-row .track-meta b{font-size:14.5px}
+  .np-row .track-meta small{font-size:13px}
+}
+/* iPad 直向/小平板 600-900：Encore Android 預設 rail 76；NP 上下堆疊不擠壓 */
+@media(min-width:600px) and (max-width:900px){
+  .app{grid-template-columns:76px minmax(0,1fr)}
+  .app.side-collapsed{grid-template-columns:76px minmax(0,1fr)}
+  .sidebar{align-items:stretch;padding:16px 14px}
+  .brand{justify-content:center}
+  .brand b,.nav-label,.side-login{display:none}
+  .logo-dot{display:none}
+  .brand-menu{margin-left:0}
+  .nav-item{justify-content:center;padding:0;width:48px}
+  .side-settings{width:48px}
+  .content{padding-left:24px}
+  .topbar{padding-left:24px}
+  .np-body{grid-template-columns:minmax(0,1fr);gap:10px;overflow-y:auto;align-items:start}
+  .np-left{align-items:center;text-align:center}
+  .np-left .cover,.np-left .cover-ph{width:min(340px,62vw,36vh,36dvh);min-width:0}
+  .np-left h1{font-size:24px;margin-top:16px}
+  .np-artist{font-size:16px}
+  .np-right{min-height:220px}
+  .np-lyrics{padding:4vh 0 10vh;text-align:center}
+  .lyric-line p{font-size:calc(var(--lyric-size,24px) * 1.5)}
+  .bar-like{display:none!important}
+}
+@media(min-width:901px){
+  .app{grid-template-columns:236px minmax(0,1fr)}
+  .app.side-collapsed{grid-template-columns:76px minmax(0,1fr)}
+  .app.side-collapsed .sidebar{align-items:stretch;padding:16px 14px}
+  .app.side-collapsed .brand{flex-direction:row;justify-content:center;padding-bottom:0}
+  .app.side-collapsed .logo-dot{display:none}
+  .app.side-collapsed .brand-menu{margin-left:0}
+  .app.side-collapsed .nav-item{justify-content:center;padding:0;width:48px;height:42px}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .bar-extra .volume,.bar-vol-icon{display:none!important}
+  .bar-time{display:inline}
+}
+@media(max-width:900px){.bar-time{display:none!important}}
+/* 手機 <600（Encore phone）：邊距 14/10/8、搜尋 42、帳戶鈕保留、卡片 180 露邊 */
+@media(max-width:599px){
+  .app{grid-template-rows:minmax(0,1fr) 64px calc(58px + env(safe-area-inset-bottom));
+    padding-bottom:0}
+  .topbar{padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+    14px max(14px,env(safe-area-inset-left));gap:8px}
+  .search-input{height:42px;border-radius:21px;padding:0 46px 0 42px;font-size:16px}
+  .search-icon{left:14px}
+  .search-icon svg{width:17px;height:17px}
+  .search-headphones{right:10px;width:30px;height:30px;padding:0;justify-content:center}
+  .search-headphones svg{width:16px;height:16px}
+  .avatar{display:inline-flex;width:36px;height:36px}
+  .avatar svg{width:18px;height:18px}
+  .content{padding:0 max(10px,env(safe-area-inset-right)) 40px
+    max(14px,env(safe-area-inset-left))}
+  .status-line{margin:0 10px 8px 14px}
+  .home-chips{margin-top:6px}
+  .section-head h2{font-size:24px}
+  .shelf{gap:18px;scroll-snap-type:none}
+  .card{width:180px;max-width:180px}
+  .card b{font-size:14.5px}
+  .mood-wall{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+  .collection-head{flex-direction:column;align-items:flex-start;text-align:left;gap:14px}
+  .collection-cover{width:min(232px,62vw);height:auto;aspect-ratio:1}
+  .collection-meta{padding-top:0}
+  .collection-meta h1{font-size:34px}
+  .collection-meta .row-gap{justify-content:flex-start}
+  .top-card{max-width:420px}
+  .artist-card{width:180px}
+  .artist-avatar{width:180px;height:180px}
+  /* compact 播放列：進度 2、左距 12、封面 44、歌名 15/歌手 13、三鍵 44、右距 8 */
+  .player-bar{height:64px}
+  .progress-track{height:2px}
+  .bar-inner{gap:6px;padding:0 max(8px,env(safe-area-inset-right)) 0
+    max(12px,env(safe-area-inset-left))}
+  .bar-left{gap:12px}
+  .bar-left .cover,.bar-left .cover-ph{width:44px;height:44px;border-radius:6px}
+  .bar-meta b{font-size:15px}
+  .bar-meta small{font-size:13px}
+  .bar-transport{gap:0}
+  .bar-btn{width:44px;height:48px}
+  .bar-btn svg{width:24px;height:24px}
+  .bar-btn.play{width:44px;height:48px;background:none;color:var(--text);border-radius:0}
+  .bar-btn.play svg{width:26px;height:26px}
+  .bar-extra{gap:5px}
+  .sing-capsule{width:60px;height:34px;font-size:14px}
+  .lyrics-capsule{height:34px;font-size:14px;padding:0 11px}
+  .bar-extra>.expand-btn{display:none!important}
+  .tab-bar{height:calc(58px + env(safe-area-inset-bottom));
+    padding-bottom:env(safe-area-inset-bottom)}
+  .tab-item{padding-top:5px}
+  .tab-capsule{width:52px;height:28px;border-radius:14px}
+  .tab-capsule svg{width:20px;height:20px}
+  .tab-label{font-size:11px;margin-top:2px}
+  .now-playing{inset:0 0 calc(122px + env(safe-area-inset-bottom)) 0!important}
+  .np-head{padding:calc(10px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+    2px max(10px,env(safe-area-inset-left))}
+  .np-tab{height:32px;border-radius:10px;font-size:13.5px;padding:0 12px}
+  .np-body{padding:4px max(18px,env(safe-area-inset-right)) 6px
+    max(18px,env(safe-area-inset-left))}
+  .np-left .cover,.np-left .cover-ph{width:min(210px,56vw,28vh,28dvh)}
+  .np-left h1{font-size:22px;margin-top:14px}
+  .np-artist{font-size:15px}
+  .lyric-line{margin-bottom:26px}
+  .lyric-line p{font-size:calc(var(--lyric-size,24px) * 1.15);line-height:1.333}
+  .settings-modal{inset:0 0 calc(122px + env(safe-area-inset-bottom)) 0}
+  .sing-popover{bottom:calc(130px + env(safe-area-inset-bottom))}
+  .song-menu{bottom:calc(130px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(134px + env(safe-area-inset-bottom))}
+  .install-banner{bottom:calc(134px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .bar-btn{width:40px}
+  .bar-btn.play{width:40px}
+  .sing-capsule{width:54px;font-size:13.5px}
+  .lyrics-capsule{padding:0 9px;font-size:13.5px}
+  .bar-left .cover,.bar-left .cover-ph{width:40px;height:40px}
+  .tab-capsule{width:52px}
+}
+/* 觸控裝置（iPad/iPhone 全瀏覽器皆 WebKit）：無 hover 也看得到卡片播放鈕 */
+@media(hover:none){
+  .card-play{opacity:1}
+  .shelf{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+}
+/* dvh 不支援的舊 Safari/Chrome/Edge：vh/svh fallback 已在前，高度不塌 */
+@supports not (height:100dvh){
+  .app{height:100vh;height:-webkit-fill-available}
+  .np-left .cover,.np-left .cover-ph{max-height:60vh}
+}
+
+/* ===== 功能邏輯修復配套（2026-12-26）=====
+   PTR 指示器改 fixed overlay：原本 in-flow height 插入內容頂部，
+   一插入就把 scrollTop 推高、觸發自己的取消條件，下拉永遠達不到門檻，
+   且整頁跟著跳（閃爍）。overlay 不占版面、不推捲動位置。 */
+.ptr-indicator{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);
+  transform:translateX(-50%);z-index:95;height:auto!important;
+  padding:8px 16px;border-radius:999px;background:var(--bar);color:var(--text);
+  border:1px solid var(--panel2);box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transition:none;pointer-events:none;white-space:nowrap}
+.content{overscroll-behavior-y:none}
+/* 淺色主題：設定/Sing/選單/分頁列原本寫死深底，配上淺色 --text 深字
+   就變成深字壓深底看不見（白底播放列按鈕消失的同類問題）。一律跟主題。 */
+.settings-modal{background:var(--bg);color:var(--text)}
+.sing-popover,.song-menu{background:var(--bar);color:var(--text);
+  border-color:var(--panel2)}
+.tab-bar{background:var(--bar)}
+.tab-item{color:var(--dim)}
+.tab-item.on{color:var(--text)}
+.np-autoplay{color:var(--text)}
+.np-row:hover{background:var(--panel)}
+.np-row.playing{background:var(--panel2)}
+.sing-msg{color:var(--accent)}
+.bar-btn.play{border:1px solid var(--panel2)}
+
+/* ===== 2026-12-26 11:53 截圖修復：自製下拉／原版主題卡／設定彈窗毛玻璃 =====
+   原碼依據 Aeri/Encore pages.rs settings_sheet：寬版置中 sheet 最大 1180×860、
+   左右邊 32、上 44（避視窗鈕）、下 20、scrim shade .45 點外關閉、左欄 236、
+   header 56、內容欄 760；窄版（<860）全寬 sheet 貼底、上圓角。
+   surface()：dialog 半透明（alpha 至少 .85，glass 可用時更透）＋陰影 0 24 70。 */
+html[data-mode="dark"]{color-scheme:dark}
+html[data-mode="light"]{color-scheme:light}
+select option{background:#1c1a20;color:#f5f2f7}
+html[data-mode="light"] select option{background:#ffffff;color:#17131c}
+
+/* 自製下拉（取代原生 select，白底白字根治） */
+.drop-wrap{position:relative;flex:none}
+.drop-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.drop-btn>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drop-btn>svg{flex:none;color:var(--dim)}
+.drop-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:320;min-width:100%;
+  max-height:min(340px,60vh);overflow-y:auto;padding:6px;border-radius:12px;
+  background:#1e1c22;color:#f5f2f7;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 18px 50px rgba(0,0,0,.55);animation:fadein .14s ease}
+html[data-mode="light"] .drop-menu{background:#ffffff;color:#17131c;
+  border-color:rgba(20,16,28,.12);box-shadow:0 18px 50px rgba(20,16,28,.22)}
+.drop-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:100%;padding:10px 12px;border-radius:8px;font-size:15.5px;color:inherit;
+  text-align:left;white-space:nowrap;cursor:pointer;background:none;border:0}
+.drop-opt:hover{background:rgba(255,255,255,.09)}
+html[data-mode="light"] .drop-opt:hover{background:rgba(20,16,28,.07)}
+.drop-opt.on{font-weight:700}
+.drop-opt.on>svg{color:var(--accent);flex:none}
+@media(max-width:599px){.drop-wrap{width:100%}.drop-menu{left:0;right:0}}
+
+/* 主題卡：原版 theme_card_of 抽象預覽（16:10、深底、雙圓、封面方塊、歌詞線） */
+.theme-grid{gap:16px}
+.theme-card{border-radius:10px}
+.theme-card.on{border-color:var(--text)}
+.theme-preview{display:block;height:auto;aspect-ratio:16/10;padding:0;
+  background:#16121c;border-radius:10px}
+.tp-c1,.tp-c2{position:absolute;border-radius:50%;aspect-ratio:1}
+.tp-c1{width:52%;left:7%;top:50%;transform:translateY(-50%);opacity:.38}
+.tp-c2{width:44%;right:9%;top:60%;transform:translateY(-50%);
+  background:rgb(110,80,200);opacity:.32}
+.tp-cover2{position:absolute;left:15%;top:50%;transform:translateY(-50%);
+  width:25%;aspect-ratio:1;border-radius:6px;opacity:.9;
+  box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.tp-lines{position:absolute;left:47%;top:50%;transform:translateY(-50%);
+  width:45%;display:flex;flex-direction:column;gap:9px}
+.tp-lines i{display:block;height:9px;border-radius:4px;background:rgba(255,255,255,.35)}
+.tp-lines i:nth-child(1){width:76%}
+.tp-lines i:nth-child(2){width:96%}
+.tp-lines i:nth-child(3){width:62%}
+.tp-lines i.on{background:rgba(255,255,255,.92)}
+.tp-check{width:24px;height:24px;top:12px;right:12px;font-size:14px}
+.theme-meta{padding:10px 2px 0}
+.theme-meta b{font-size:14.5px}
+.theme-meta small{font-size:12px}
+.theme-actions{margin:4px 0 10px;flex-wrap:wrap}
+
+/* 設定彈出小窗框＋毛玻璃（桌面 Aeri；窄版 Encore sheet 貼底） */
+.settings-scrim{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  padding:44px 32px 106px;background:rgba(0,0,0,.45);animation:fadein .18s ease}
+.settings-modal{position:relative;inset:auto;width:min(1180px,100%);
+  height:min(860px,100%);grid-template-columns:236px minmax(0,1fr);
+  border-radius:16px;overflow:hidden;border:1px solid var(--panel2);
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  -webkit-backdrop-filter:blur(28px) saturate(1.3);
+  backdrop-filter:blur(28px) saturate(1.3);
+  animation:sheetin .18s ease}
+@keyframes sheetin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.settings-left{padding:14px 12px;background:rgba(255,255,255,.03)}
+html[data-mode="light"] .settings-left{background:rgba(20,16,28,.03)}
+.settings-left .settings-head{display:none}
+.settings-right{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.settings-crumb{flex:none;height:56px;margin:0;padding:0 14px 0 24px;
+  border-bottom:1px solid var(--panel2)}
+.settings-right .set-card{flex:1;overflow-y:auto;min-height:0;
+  width:min(808px,100%);margin:0 auto;padding:18px 24px 36px;
+  background:none;border:0;border-radius:0}
+.settings-back{display:none}
+@media(max-width:900px){
+  .settings-scrim{padding:44px 0 106px;place-items:stretch}
+  .settings-modal{width:100%;height:100%;grid-template-columns:minmax(0,1fr);
+    border-radius:16px 16px 0 0;
+    /* 行動裝置關毛玻璃：之前 iOS backdrop-filter 重繪閃爍，改不透明底 */
+    background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .settings-left .settings-head{display:flex}
+  .settings-back{display:inline-flex}
+  .settings-right .set-card{width:100%;padding:14px 18px 32px}
+}
+@media(max-width:599px){
+  .settings-scrim{padding:calc(44px + env(safe-area-inset-top)) 0
+    calc(122px + env(safe-area-inset-bottom))}
+  .settings-modal{inset:auto}
+}
+.tp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}
+
+/* ===== 2026-12-26 12:02 觸控修復：手機選不到主題 =====
+   根因：上方 .settings-right{display:flex}（檔案後段）蓋掉
+   @media(max-width:900px) 的 display:none，手機左右欄同時擠單欄 grid；
+   cat-open 時舊規則 display:block 又讓 .set-card 失去 flex 高度約束，
+   內容長高被 modal overflow:hidden 裁掉、捲不動、主題卡選不到。 */
+.settings-cat,.drop-btn,.drop-opt,.theme-card,.settings-back,.settings-close,
+.settings-close-mobile{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.theme-card{cursor:pointer}
+.theme-preview,.theme-preview *,.tp-img{pointer-events:none;
+  -webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+@media(hover:none){.theme-card:hover{transform:none}}
+.settings-left,.settings-right .set-card{overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+@media(max-width:900px){
+  .settings-modal{grid-template-rows:minmax(0,1fr)}
+  .settings-right{display:none}
+  .settings-modal.cat-open .settings-right{display:flex;flex-direction:column;
+    min-height:0;height:100%;overflow:hidden}
+  .settings-left{min-height:0;height:100%;overflow-y:auto;touch-action:pan-y}
+  .settings-right .set-card{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y}
+  .settings-cat{min-height:52px}
+}
+
+/* ===== 2026-12-26 12:12 跑版/播放器/逐字/捲動對原碼 =====
+   播放列: Encore compact shell.rs:2647 (bar72/cover=高-20/三鍵44/右8/進度2/
+   歌名15歌手13), phone_controls 130 (seek top22 寬-48/時間12/鈕52/播放圓56/
+   底40), Aeri preset bar86. 歌詞: preset.rs LyricStyle default + aeri.json rem16
+   (48px/行高1.333/行padding 2rem=0.667em/rest scale.95->1 166ms/dim.30/
+   anchor.37/roman .533em alpha.6 pill .05/.1). */
+/* --- 歌詞逐字 --- */
+.np-right{container-type:inline-size}
+.np-lyrics{padding:37% 0 63%;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.lyric-line{margin:0;padding:.6667em .25em;opacity:1;
+  transform:scale(.95);transform-origin:left center;
+  transition:transform .166s cubic-bezier(.25,.1,.25,1)}
+.lyric-line.active{transform:scale(1);opacity:1}
+.lyric-line p{font-size:calc(clamp(22px,8.333cqw,48px) * var(--lyric-scale,1));
+  line-height:1.333;letter-spacing:0;font-weight:800}
+.lyric-line .ch{
+  --s:clamp(-.2,calc(var(--prog) * var(--n) - var(--i) - .2),1);
+  background:linear-gradient(90deg,var(--lyric,#fff) calc(var(--s) * 100%),
+    var(--lyric-dim,rgba(255,255,255,.30)) calc((var(--s) + .1) * 100%));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:none}
+.lyric-line:not(.active) .ch{background:none;
+  color:var(--lyric-dim,rgba(255,255,255,.30));
+  transition:color .5s ease}
+.lyric-line.active .ch{text-shadow:0 0 12.8px rgba(255,255,255,.18)}
+.lyric-pinyin{margin-top:.1667em;padding:4px 12px;border-radius:16px;
+  font-size:calc(clamp(22px,8.333cqw,48px) * var(--lyric-scale,1) * .5333);
+  font-weight:600;color:rgba(255,255,255,.6);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.lyric-line.active .lyric-pinyin{background:rgba(255,255,255,.05);
+  color:rgba(255,255,255,.6)}
+/* --- 清單/首頁捲動: 原生慣性, 不搶 overscroll --- */
+.content,.np-list,.shelf,.artist-row,.search-filters{
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.shelf,.artist-row{scroll-snap-type:none}
+/* --- 平板 600-900: bar72 (Encore), cover52, 右群收斂 --- */
+@media(min-width:600px) and (max-width:900px){
+  .app{grid-template-rows:minmax(0,1fr) 72px}
+  .player-bar{height:72px}
+  .bar-inner{display:flex;gap:8px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+  .bar-left{gap:12px;flex:1;min-width:0}
+  .bar-left .cover,.bar-left .cover-ph{width:52px;height:52px;border-radius:6px}
+  .bar-meta b{font-size:15px}.bar-meta small{font-size:13px}
+  .bar-transport{gap:2px;flex:none}
+  .bar-btn{width:42px;height:48px}
+  .bar-btn.play{width:46px;height:46px}
+  .bar-extra{gap:6px;flex:none}
+  .bar-extra .lyrics-capsule,.bar-extra .expand-btn,.bar-extra .volume,
+  .bar-extra .bar-vol-icon,.bar-time,.bar-like{display:none!important}
+  .sing-capsule{width:60px;height:34px}
+  .now-playing{inset:0 0 72px 0!important}
+  .np-body{overflow-y:auto}
+  .np-left .cover,.np-left .cover-ph{width:min(320px,58vw,32dvh)}
+  .np-lyrics{padding-top:12%;padding-bottom:40%}
+  .lyric-line{transform-origin:center}
+  .settings-scrim{padding-bottom:92px}
+}
+/* --- 桌面 >=901: Aeri bar86 --- */
+@media(min-width:901px){
+  .app{grid-template-rows:minmax(0,1fr) 86px}
+  .player-bar{height:86px}
+  .np-lyrics{padding:24dvh 0 30dvh}
+}
+/* --- 手機 <600: Encore compact bar72 + 伴唱膠囊共存 --- */
+@media(max-width:599px){
+  .app{grid-template-rows:minmax(0,1fr) 72px calc(58px + env(safe-area-inset-bottom))}
+  .player-bar{height:72px}
+  .progress-track{height:2px}
+  .bar-inner{display:flex;gap:4px;padding:0 max(8px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  .bar-left{gap:10px;flex:1;min-width:0;overflow:hidden}
+  .bar-left .cover,.bar-left .cover-ph{width:48px;height:48px;border-radius:6px;flex:none}
+  .bar-meta{flex:1;min-width:0}
+  .bar-meta b{font-size:15px}.bar-meta small{font-size:13px}
+  .bar-transport{gap:0;flex:none}
+  .bar-btn{width:40px;height:48px}
+  .bar-btn svg{width:24px;height:24px}
+  .bar-btn.play{width:40px;height:48px;background:none;border:0;color:var(--text)}
+  .bar-btn.play svg{width:26px;height:26px}
+  .bar-extra{gap:0;flex:none}
+  .bar-extra>*:not(.sing-capsule){display:none!important}
+  .sing-capsule{width:56px;height:34px;font-size:14px}
+  /* NP 全屏, 控制區 130 取代播放列+分頁列 (原碼 phone_controls) */
+  .now-playing{inset:0!important;z-index:60}
+  .np-body{flex:1;min-height:0;overflow:hidden;
+    grid-template-columns:minmax(0,1fr);gap:2px;
+    padding:2px max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+  .np-left{flex:none}
+  .np-left .cover,.np-left .cover-ph{width:min(210px,56vw,26dvh)}
+  .np-left h1{font-size:22px;margin-top:12px}
+  .np-right{flex:1;min-height:0}
+  .np-lyrics{height:100%;padding:14% 0 46%;text-align:center}
+  .lyric-line{transform-origin:center}
+  .np-controls{display:flex;height:calc(130px + env(safe-area-inset-bottom));
+    flex:none;padding:0 24px env(safe-area-inset-bottom);
+    justify-content:flex-start;gap:0}
+  .np-seek-wrap{width:100%;margin-top:20px}
+  .np-seek{height:4px}
+  .np-times{margin-top:6px;font-size:12px}
+  .sing-big{display:none}
+  .np-transport{margin-top:auto;margin-bottom:14px;width:100%;
+    max-width:404px;justify-content:space-between;gap:0}
+  .tp-btn{width:52px;height:52px}
+  .tp-play{width:56px;height:56px}
+  .sing-popover{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .song-menu{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .toast,.install-banner{bottom:calc(144px + env(safe-area-inset-bottom))}
+  .settings-scrim{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .bar-left{gap:8px}
+  .bar-left .cover,.bar-left .cover-ph{width:44px;height:44px}
+  .bar-btn,.bar-btn.play{width:38px}
+  .sing-capsule{width:52px;font-size:13.5px}
+}
+/* 橫向矮螢幕: NP 可捲, 封面縮小, 控制區不蓋 */
+@media(max-height:500px) and (max-width:950px){
+  .np-body{overflow-y:auto}
+  .np-left .cover,.np-left .cover-ph{width:min(150px,32dvh)}
+  .np-controls{height:calc(112px + env(safe-area-inset-bottom))}
+}
+
+/* 原碼修正: Encore 預設主題 ytm-rs bar_height=86 (非 preset 預設72),
+   compact cover=(86-20)clamp56, phone_controls=max(86+58,130)=144 */
+@media(min-width:600px) and (max-width:900px){
+  .app{grid-template-rows:minmax(0,1fr) 86px}
+  .player-bar{height:86px}
+  .bar-left .cover,.bar-left .cover-ph{width:60px;height:60px}
+  .now-playing{inset:0 0 86px 0!important}
+  .settings-scrim{padding-bottom:106px}
+}
+@media(max-width:599px){
+  .app{grid-template-rows:minmax(0,1fr) 86px calc(58px + env(safe-area-inset-bottom))}
+  .player-bar{height:86px}
+  .bar-left .cover,.bar-left .cover-ph{width:56px;height:56px}
+  .bar-btn,.bar-btn.play{width:38px;height:52px}
+  .sing-capsule{width:52px}
+  .np-controls{height:calc(144px + env(safe-area-inset-bottom))}
+  .sing-popover,.song-menu{bottom:calc(154px + env(safe-area-inset-bottom))}
+  .toast,.install-banner{bottom:calc(158px + env(safe-area-inset-bottom))}
+  .settings-scrim{padding-bottom:calc(144px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .bar-left .cover,.bar-left .cover-ph{width:52px;height:52px}
+  .bar-btn,.bar-btn.play{width:36px}
+  .sing-capsule{width:50px}
+}
+/* 原碼細節補齊: tab/progress/transport tight/resume */
+.tab-bar{border-top:0}
+.tab-label{margin-top:4px}
+.tab-item.on{background:none!important}
+.tab-item.on .tab-capsule{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.player-bar{border-top:0}
+.progress-track{background:rgba(255,255,255,.12)}
+.lyric-resume{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:5;
+  padding:8px 18px;border-radius:999px;background:rgba(20,18,24,.85);color:#fff;
+  border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:600;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.np-right{position:relative}
+@media(max-width:599px){.bar-meta b{line-height:21px}.bar-meta small{line-height:18px}}
+@media(min-width:600px){
+  .bar-inner{padding-top:3px}
+  .progress-track{cursor:pointer;position:relative}
+  .progress-track:hover{height:5px}
+  .progress-track:hover .progress-fill::after{content:'';position:absolute;right:-7px;top:50%;
+    width:14px;height:14px;border-radius:50%;background:var(--accent);transform:translateY(-50%)}
+  .bar-btn.play{border:0}
+  .bar-btn.play svg{width:17px;height:17px}
+  .bar-like .icon-btn{width:36px}.bar-like .icon-btn:nth-child(2){width:34px}
+  .bar-like .icon-btn:nth-child(3){width:30px}
+}
+@media(min-width:600px) and (max-width:1169px){.bar-transport{gap:14px}}
+@media(min-width:901px) and (max-width:999px){.bar-time{display:none!important}}
+@media(min-width:1000px){.bar-time{display:inline}}
+
+/* ===== 2026-12-26 12:19 iPad 截圖:播放器方框/跑版還原 Aeri 原碼 =====
+   根因:白圓碟只寫在 >=901 段,600-900 平板段漏 bg/radius,
+   focus-visible box-shadow 在無圓角按鈕上就是醜方框;平板 bar-inner
+   flex 使 transport 偏右。原碼 shell.rs player_bar + preset.rs:
+   bar86(aeri.json)/pad[16,6]/封面86-26=60 r6/歌名15 semibold cy-19
+   歌手13.5/transport dx tight56,108 寬64,124,skip22 shuffle18/
+   play Disc 46 白圓 glyph17/右群步距40 icon18/progress3 track.12/
+   bar_alpha.55。卡片 CARD180 gap18 高180+58。 */
+/* 觸控不留 focus 框;鍵盤 focus-visible 光暈跟圓角走 */
+@media(hover:none){
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible{box-shadow:none!important}
+}
+.bar-btn,.icon-btn,.tab-item,.card,.chip,.pill-btn{border-radius:999px}
+.card{border-radius:8px}
+/* 播放圓碟:全寬度一致(手機/平板/桌面),不再方框 */
+.bar-btn.play{width:46px;height:46px;flex:none;border:0;border-radius:50%;
+  background:var(--text);color:var(--bg);
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .15s ease}
+.bar-btn.play svg{width:17px;height:17px}
+.bar-btn.play:active{transform:scale(.92)}
+@media(hover:hover){.bar-btn.play:hover{transform:scale(1.04);color:var(--bg)}}
+.app.accent-controls .bar-btn.play{background:var(--accent);color:#fff}
+/* 播放列:固定 86、毛玻璃半透明(原碼 bar_alpha .55),不是一大塊黑 */
+.player-bar{height:86px;flex:none;border-top:0;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(1.3);
+  backdrop-filter:blur(22px) saturate(1.3)}
+.progress-track{height:3px;background:rgba(255,255,255,.12);flex:none}
+html[data-mode="light"] .progress-track{background:rgba(20,16,28,.12)}
+.progress-fill{background:var(--accent)}
+/* >=600 平板+桌面:三欄 grid,transport 真置中,左封面歌名,右群靠右 */
+@media(min-width:600px){
+  .app{grid-template-rows:minmax(0,1fr) 86px}
+  .bar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;gap:12px;height:83px;padding:6px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .bar-left{display:flex;align-items:center;gap:14px;min-width:0;overflow:hidden}
+  .bar-left .cover,.bar-left .cover-ph{width:60px;height:60px;border-radius:6px;flex:none}
+  .bar-meta{min-width:0}
+  .bar-meta b{font-size:15px;font-weight:600;line-height:21px}
+  .bar-meta small{font-size:13.5px;line-height:18px}
+  .bar-transport{display:flex;align-items:center;justify-content:center;gap:14px;flex:none}
+  .bar-btn{width:38px;height:38px;color:var(--dim)}
+  .bar-btn svg{width:22px;height:22px}
+  .bar-btn.desk-only{width:34px}
+  .bar-btn.desk-only svg{width:18px;height:18px}
+  .bar-extra{display:flex;align-items:center;justify-self:end;gap:6px;flex:none;min-width:0}
+  .bar-extra .icon-btn{width:34px;height:34px;color:var(--dim)}
+  .bar-extra .icon-btn svg{width:18px;height:18px}
+  .bar-time{order:1;font-size:13px;color:var(--dim);white-space:nowrap}
+  .bar-vol-icon{order:2;display:inline-flex;align-items:center;color:var(--dim)}
+  .volume{order:3;width:90px}
+  .sing-capsule{order:4;width:auto;min-width:60px;height:34px;padding:0 14px;
+    border-radius:17px;font-size:14px;background:rgba(255,255,255,.12);color:var(--text)}
+  .sing-capsule.on{background:var(--accent);color:#fff}
+  .lyrics-capsule{display:none!important}
+  .bar-extra .icon-btn[title="歌詞"]{order:5;display:inline-flex!important}
+  .bar-extra .icon-btn[title="佇列"]{order:6}
+  .bar-extra .expand-btn{order:7}
+}
+@media(min-width:1170px){.bar-transport{gap:22px}}
+/* 平板 600-900:右群收斂(原碼 fold),transport tight,歌名不被擠掉 */
+@media(min-width:600px) and (max-width:900px){
+  .bar-like{display:none!important}
+  .volume,.bar-vol-icon,.bar-time{display:none!important}
+  .bar-extra .icon-btn[title="歌詞"]{display:none!important}
+  .sing-capsule{min-width:56px;padding:0 12px}
+}
+/* 手機 <600:同樣圓碟+86 列,左封面56歌名,右伴唱膠囊 */
+@media(max-width:599px){
+  .app{grid-template-rows:minmax(0,1fr) 86px calc(58px + env(safe-area-inset-bottom))}
+  .bar-inner{display:flex;align-items:center;gap:6px;height:83px;
+    padding:6px max(10px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  .bar-left{flex:1;min-width:0;overflow:hidden;gap:12px}
+  .bar-left .cover,.bar-left .cover-ph{width:56px;height:56px;border-radius:6px;flex:none}
+  .bar-transport{display:flex;align-items:center;gap:8px;flex:none}
+  .bar-btn{width:38px;height:44px}
+  .bar-btn svg{width:22px;height:22px}
+  .bar-extra{gap:0;flex:none}
+  .sing-capsule{width:54px;height:34px;border-radius:17px;font-size:14px}
+}
+@media(max-width:380px){
+  .bar-left .cover,.bar-left .cover-ph{width:50px;height:50px}
+  .bar-btn{width:34px}
+  .bar-transport{gap:4px}
+  .sing-capsule{width:50px;font-size:13.5px}
+}
+/* 首頁 shelf/卡片:180+18,右側留白不裁切,標題兩行完整 */
+.shelf{gap:18px;overflow-x:auto;overflow-y:hidden;
+  padding:2px 20px 4px 2px;scroll-padding:2px 20px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.card{width:180px;flex:none;height:auto;min-height:238px;overflow:visible;padding:0}
+.card-cover{width:180px;height:180px;margin-bottom:10px}
+.card-cover .cover,.card-cover .cover-ph{width:180px;height:180px;border-radius:8px}
+.card-meta{display:flex;align-items:flex-start;gap:2px;width:180px;min-width:0}
+.card-text{flex:1;min-width:0}
+.card b{font-size:14.5px;line-height:1.35;white-space:normal;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow-wrap:break-word}
+.card small{font-size:13px;line-height:1.35;white-space:normal;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.card-dots{width:28px;height:30px;flex:none}
+.content{overflow-x:clip}
+
+/* ===== 2026-12-26 13:49 截圖:NP 疊層/透出/膠囊紅 =====
+   根因:(1) NP background 用主題 --bg-grad,漸層含半透明色 stop,
+   首頁搜尋列與「藝人熱門歌曲」大字透出來跟頂欄膠囊重疊。
+   (2) 手機 NP 後段 inset:0 蓋掉 inset bottom 144,NP 全屏但
+   player-bar z90 壓在上面,歌詞/Resume 露到播放列下方。
+   (3) .np-codec 後段 display:inline-flex 蓋掉手機 display:none,
+   頂欄膠囊總寬溢出。(4) sing-capsule.on 多處 background:accent
+   後段覆蓋,原版 default_chip selected=TEXT 白底深字(widgets.rs:827)。 */
+.now-playing{background-color:var(--bg);background-image:var(--bg-grad,none)}
+.sing-capsule.on,.sing-big.on{background:var(--text)!important;color:var(--bg)!important;
+  box-shadow:none!important}
+html[data-mode="light"] .np-tab.on{background:var(--text);color:var(--bg)}
+.np-head{position:relative;z-index:2;flex:none}
+.np-topbar{overflow:hidden;flex-wrap:nowrap}
+@media(max-width:599px){
+  .now-playing{inset:0 0 calc(86px + 58px + env(safe-area-inset-bottom)) 0!important;z-index:60}
+  .np-controls{display:none!important}
+  .np-codec{display:none!important}
+  .np-head{padding:calc(10px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 2px max(10px,env(safe-area-inset-left));gap:6px}
+  .np-topbar{margin-left:auto;gap:6px;padding:2px 0}
+  .np-tab{height:32px;padding:0 12px;font-size:13.5px;border-radius:10px}
+  .np-topbar .icon-btn{display:none!important}
+  .np-body{flex:1;min-height:0;overflow:hidden}
+  .np-right{flex:1;min-height:0;position:relative}
+  .np-lyrics{height:100%}
+  .lyric-resume{bottom:12px;max-width:calc(100% - 24px);white-space:nowrap}
+  .sing-popover{bottom:calc(86px + 58px + 10px + env(safe-area-inset-bottom))}
+  .song-menu{bottom:calc(86px + 58px + 10px + env(safe-area-inset-bottom))}
+}
+@media(min-width:600px){
+  .now-playing{inset:0 0 86px 0!important}
+}
+
+/* ===== 2026-12-26 13:53 截圖:伴唱失敗紅字/膠囊切字/面板切歌詞 =====
+   原碼 sing.rs:card menu_body 寬290、PAD12、錨在跟唱 chip 下
+   (BOTTOM_END)、status 12.5 dim(只有真失敗才 RED)、
+   preparing=正在準備人聲…。舊版手機 popover left10+width340
+   過度約束,右側留大縫露出歌詞大字被切一半;膠囊固定54px
+   裝不下「伴唱失敗/伴奏 22%」溢出右緣。 */
+.sing-popover{width:min(290px,calc(100vw - 24px));padding:8px 12px;
+  max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
+.sing-msg{font-size:12.5px;color:var(--dim);line-height:1.5}
+.sing-msg.sing-error{color:#ff453a}
+.sing-desc{font-size:12.5px;color:var(--dim)}
+.sing-vocals-head{font-size:13.5px;font-weight:600}
+.sing-capsule{width:auto;min-width:54px;padding:0 12px;white-space:nowrap;
+  flex:none;overflow:visible;text-overflow:clip}
+.bar-inner{min-width:0}
+.bar-left{min-width:0}
+@media(max-width:599px){
+  .sing-popover{left:auto;right:max(12px,env(safe-area-inset-right));
+    width:min(290px,calc(100vw - 24px));
+    bottom:calc(86px + 58px + 10px + env(safe-area-inset-bottom))}
+  /* NP 開著時照原碼錨在頂部跟唱 chip 下,不再底部大面板切歌詞 */
+  .sing-popover.in-np{top:calc(env(safe-area-inset-top) + 54px);bottom:auto;
+    right:max(12px,env(safe-area-inset-right));
+    max-height:calc(100dvh - 86px - 58px - 70px)}
+  .bar-inner{gap:4px;padding-right:max(10px,env(safe-area-inset-right))}
+  .bar-transport{gap:2px}
+  .sing-capsule{min-width:52px;padding:0 10px}
+}
+@media(max-width:380px){
+  .sing-capsule{min-width:50px;padding:0 8px;font-size:13.5px}
+  .bar-btn{width:34px}
+}
+
+/* 2026-12-26 老婆 iPad:人聲 +/- 5% 按鈕(不一定用拉桿),照 Sing 卡
+   原樣式:圓形半透明底、40px 觸控目標,手機平板優先 */
+.sing-vocal-row{display:flex;align-items:center;gap:10px}
+.sing-vocal-row .sing-vocal-range{flex:1;min-width:0}
+.sing-step-btn{flex:none;width:40px;height:40px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.14);color:var(--text);font-size:20px;
+  font-weight:600;line-height:1;display:flex;align-items:center;
+  justify-content:center;touch-action:manipulation;cursor:pointer}
+.sing-step-btn:active{background:rgba(255,255,255,.28)}
+.sing-step-btn:disabled{opacity:.35}

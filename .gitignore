@@ -1,0 +1,38 @@
+# 快取與下載的音樂
+server/cache/
+cache/
+*.wav
+*.m4a
+*.mp3
+*.aac
+*.part
+
+# 模型（自行下載，不散布）
+server/models/
+models/
+*.onnx
+
+# 密鑰 / token / 私人設定
+admin-token.txt
+*.token
+.env
+.env.*
+!/.env.example
+*secret*
+*credential*
+
+# 建置產物與相依
+node_modules/
+web-ui/dist/
+server/dist/
+dist/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# 部署/私人腳本與紀錄
+*.log
+restart.flag
+tm.log
+.DS_Store

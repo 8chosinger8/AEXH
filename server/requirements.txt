@@ -1,0 +1,6 @@
+yt-dlp
+numpy
+onnxruntime
+# GPU 加速改裝其一（不要同時裝）：
+# onnxruntime-directml   # Windows DirectML
+# onnxruntime-gpu        # NVIDIA CUDA
