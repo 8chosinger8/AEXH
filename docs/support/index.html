@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEXH｜支持一杯咖啡</title>
+<meta name="description" content="AEXH 是免費的伴唱播放器。喜歡的話，歡迎支持一杯咖啡，金額自訂，新台幣計價。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #050a18; color: #eef2f8; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+  }
+  .card {
+    max-width: 560px; width: 100%; padding: 40px 32px; border-radius: 24px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  }
+  .logo { font-size: 44px; font-weight: 800; letter-spacing: 2px; }
+  .logo .a { color: #FF8C42; } .logo .rest { color: #00D4FF; }
+  h1 { font-size: 22px; margin: 14px 0 10px; }
+  p { line-height: 1.8; color: #c6d2e4; margin-bottom: 14px; font-size: 15px; }
+  .price { font-size: 17px; color: #fff; }
+  .price b { color: #FF8C42; }
+  .btns { display: flex; flex-direction: column; gap: 12px; margin: 22px 0; }
+  .btn {
+    display: block; text-align: center; padding: 14px; border-radius: 14px;
+    text-decoration: none; font-weight: 700; font-size: 16px;
+  }
+  .btn-main { background: linear-gradient(90deg, #FF8C42, #ff6b35); color: #fff; }
+  .btn-sub { background: rgba(0,212,255,.12); color: #00D4FF; border: 1px solid rgba(0,212,255,.4); }
+  .note { font-size: 13px; color: #8fa3bf; }
+  footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; color: #c6d2e4; line-height: 1.9; }
+  footer a { color: #00D4FF; text-decoration: none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo"><span class="a">A</span><span class="rest">EXH</span></div>
+  <h1>支持一杯咖啡</h1>
+  <p>AEXH 是免費使用的伴唱播放器：一鍵把原唱換成伴奏，留著和聲，換你唱。不用註冊就能聽，喜歡的話再支持就好。</p>
+  <p class="price">支持金額：<b>自訂金額，新台幣計價</b>（例如 NT$50、NT$100，隨意就好）</p>
+  <p>支持是自願的鼓勵，不附帶實體或數位商品交付，也不影響 AEXH 的免費使用。</p>
+  <div class="btns">
+    <a class="btn btn-main" href="https://ko-fi.com/aexhmusic">用 Ko-fi 支持</a>
+    <a class="btn btn-sub" href="https://aexh.netlify.app">打開 AEXH 播放器</a>
+  </div>
+  <p class="note">台灣付款通道（綠界信用卡／ATM／超商代碼）開通後會加在這裡。刷卡資料由綠界與 Ko-fi 的付款頁處理，不會經過本站。</p>
+  <footer>
+    聯絡我們：<a href="mailto:8chosinger8@gmail.com">8chosinger8@gmail.com</a><br>
+    退款說明：支持為自願性質、無商品交付；如有誤付，請來信聯繫，我們會協助處理。<br>
+    專案頁面：<a href="https://github.com/8chosinger8/AEXH">github.com/8chosinger8/AEXH</a>
+  </footer>
+</main>
+</body>
+</html>
